@@ -74,7 +74,13 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
 </header>
 
 <style>
-.band+.band,header+.band{border-top:1px solid var(--line)}
+#neues{border-top:1px solid var(--line);padding:22px max(5vw,16px)}#neues .in{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px}#neues b{font:700 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}#neues ul{margin:0;padding-left:1.1em;font-size:16px}#neues li+li{margin-top:4px}
+@media(max-width:720px){#neues .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="neues" aria-label="Neu auf dieser Seite"><div class="in"><b id="neu-t"></b><ul id="neu-l"></ul></div></section>
+
+<style>
+.band+.band,#neues+.band{border-top:1px solid var(--line)}
 .tag{display:inline-block;font:600 14px/1 Barlow,sans-serif;padding:5px 8px;border:1.5px solid var(--ink);border-radius:3px;margin-right:6px}
 .tag.gilt{background:var(--ink);color:#fff}.tag.beschlossen{background:#fff}.tag.geplant{border-style:dashed}
 .small{font-size:15px;color:var(--mute);margin-top:16px;max-width:80ch}
@@ -310,10 +316,47 @@ th,td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--lin
  <table class="stack"><thead><tr><th>Quelle</th><th>Ebene</th><th>Was sie liefert</th><th>Abruf</th></tr></thead><tbody id="src"></tbody></table>
 </div></section>
 <footer class="band"><div class="in">
- <p><b>Stand: 17. Dezember 2026.</b> Hinweise unter „Einordnung“ und „Prüfstein“ und alle Rechenbeispiele sind redaktionelle Einschätzungen und keine Rechtsberatung. Verbindlich sind die verlinkten Originaltexte.</p>
+ <p><b>Stand: <span id="stand"></span>.</b> Hinweise unter „Einordnung“ und „Prüfstein“ und alle Rechenbeispiele sind redaktionelle Einschätzungen und keine Rechtsberatung. Verbindlich sind die verlinkten Originaltexte.</p>
  <p>Nicht enthalten sind kostenpflichtige Fachdienste und interne Rundschreiben der Verbände.</p>
 </div></footer>
 
+<!-- PFLEGE: Anleitung in AGENT.md. Nur die JSON-Blöcke ändern. -->
+<!-- neu: stand = Datum des letzten Laufs, punkte = 1 bis 3 Sätze, was sich geändert hat -->
+<script type="application/json" id="neu">{"stand": "2026-12-17", "punkte": ["Ergebnisrechnung 2027 und fünf Entscheidungen für Eigentümer.", "Sechs Grafiken zu Preisen, Alterung, Fachkräften und Kassenausgaben.", "Übersicht der Kassenverträge, die sich bis Sommer 2027 ändern."]}</script>
+<!-- fristen-daten: [Datum, Anzeige, Text, Quelle, 1 = darf oben stehen] -->
+<!-- verfahren-daten: [Ebene, Name, Kern, [[Schritt, Datum, d erledigt / c nächster / leer]], Einfluss mit <b>] -->
+<!-- vertraege-daten: [Kasse, Ab wann, Änderung, Einordnung, Quelle] -->
+<script type="application/json" id="fristen-daten">[
+["2026-12-18", "18. Dezember", "Bundesrat berät das Pflegeneuordnungsgesetz (Pflegebox)", "https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168", 1],
+["2026-12-22", "22. Dezember", "Landtag soll über den Haushalt 2027 und 2028 abstimmen", "https://www.landtag.sachsen.de/download/publikationen/Sitzungskalender_2026_A1_Web.pdf", 0],
+["2026-12-31", "31. Dezember", "Rechnungen aus 2026 vollständig einreichen", "https://dserver.bundestag.de/btd/21/086/2108629.pdf", 1],
+["2027-01-01", "1. Januar 2027", "3 Prozent Abschlag, höhere Zuzahlung, Mindestlohn 14,60 Euro", "https://www.recht.bund.de/bgbl/1/2026/228/VO.html", 1],
+["2027-01-01", "1. Januar 2027", "Verfahrensordnung für Festbeträge muss beschlossen sein", "https://www.gesetze-im-internet.de/sgb_5/__36.html", 0],
+["2027-01-13", "13. Januar 2027", "EU beginnt die Verhandlungen zur MDR-Reform", "https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/", 1],
+["2027-01-29", "29. Januar 2027", "Bundesrat berät das Hilfsmittelgesetz HiB zum ersten Mal", "https://www.aok.de/pp/gesetz/hib/", 1],
+["2027-02-01", "1. Februar 2027", "IKK classic: zweite Preisstufe im Vertrag Orthopädietechnik", "https://vertrag.orthegroh.de/news/monat/2026/2", 1],
+["2027-04-01", "1. April 2027", "AOK Sachsen-Anhalt: spätester Start der neuen Verträge für Rehatechnik", "https://ted.europa.eu/de/notice/-/detail/801825-2026", 1],
+["2027-04-30", "April 2027", "HiB soll in Kraft treten", "https://www.aok.de/pp/gesetz/hib/", 1],
+["2027-06-30", "30. Juni 2027", "GWQ-Vertrag für Bandagen, Orthesen und Beinprothesen endet", "https://www.presseportal.de/pm/108324/6208720", 1],
+["2027-07-01", "1. Juli 2027", "Elektronische Verordnung für Hilfsmittel nach geltendem Recht", "https://www.gesetze-im-internet.de/sgb_5/__360.html", 1],
+["2027-10-01", "1. Oktober 2027", "Anschluss an die Telematikinfrastruktur wird Pflicht", "https://www.gesetze-im-internet.de/sgb_5/__360.html", 1]
+]</script>
+<script type="application/json" id="verfahren-daten">[
+["Bund", "Hilfsmittelgesetz HiB", "Rahmenvertrag, weniger Begehungen, neue Prüfungen.", [["Entwurf", "3.11.2026", "d"], ["Kabinett", "2.12.2026", "d"], ["Bundesrat", "29.1.2027", "c"], ["Bundestag", "offen", ""], ["Geplant in Kraft", "April 2027", ""]], "<b>Bestes Zeitfenster: jetzt bis 29. Januar.</b> Über die Landesinnung an das Sozialministerium in Dresden, denn Sachsen stimmt im Bundesrat mit ab. Danach über Abgeordnete im Gesundheitsausschuss des Bundestags."],
+["Kassen", "Neue Festbeträge", "Der GKV-Spitzenverband legt fest, wie gerechnet wird.", [["Gesetz", "29.7.2026", "d"], ["Entwurf", "Mitte Okt. 2026", "d"], ["Beschluss", "bis 1.1.2027", "c"], ["Genehmigung", "offen", ""], ["Erste Überprüfung", "binnen 3 Jahren", ""]], "<b>Fenster fast zu.</b> Letzter Hebel ist die Genehmigung durch das Bundesgesundheitsministerium. Weg: Bundesinnungsverband für Orthopädie-Technik, am besten mit eigenen Zahlen."],
+["EU", "MDR-Reform", "Einfachere Regeln für Hersteller von Medizinprodukten.", [["Vorschlag", "Dez. 2025", "d"], ["Rat", "8.12.2026", "d"], ["Parlament", "16.12.2026", "d"], ["Verhandlungen", "ab 13.1.2027", "c"], ["Einigung", "bis Sommer 2027", ""]], "<b>Offen bis Sommer 2027.</b> Kurzer Weg aus Sachsen: Der Berichterstatter des Parlaments, Oliver Schenk (CDU), wurde über die sächsische CDU gewählt. <a href=\"https://www.europarl.europa.eu/meps/de/256979\">Abgeordnetenseite</a>"],
+["Bund", "Digitalgesetz", "Würde die elektronische Verordnung auf 2030 verschieben.", [["Bundesrat", "25.9.2026", "d"], ["1. Lesung", "8.10.2026", "d"], ["Ausschuss", "läuft", "c"], ["Beschluss", "offen", ""]], "<b>Offen.</b> Ansprechpartner sind die Mitglieder im Gesundheitsausschuss des Bundestags und die Fachverbände."],
+["Bund", "Notfallreform", "Ausschreibungen und neuer Stichtag beim Abschlag.", [["Bundestag", "15.10.2026", "d"], ["Bundesrat", "20.11.2026", "d"], ["Verkündung", "offen", "c"], ["In Kraft", "am Tag danach", ""]], "<b>Politisch entschieden.</b> Jetzt zählt, wie die Kassen die Regeln anwenden. Verbände können bei den gemeinsamen Empfehlungen zu Ausschreibungen mitreden."],
+["Bund", "Pflegeneuordnungsgesetz", "Pflegebox nur noch bis zum 25. Geburtstag.", [["Entwurf", "9.10.2026", "d"], ["Bundestag", "11.12.2026", "d"], ["Bundesrat", "18.12.2026", "c"], ["Geplant in Kraft", "1.1.2027", ""]], "<b>Fenster schließt am 18. Dezember.</b> Nur der Vermittlungsausschuss könnte den Text noch ändern."]
+]</script>
+<script type="application/json" id="vertraege-daten">[
+["Barmer und TK", "1. November 2026", "Höhere Preise und neue Anlagen. Folgeversorgungen bei Bandagen und Orthesen brauchen das Kennzeichen 10.", "Kennzeichen in der Software prüfen, sonst drohen Absetzungen.", "https://vertrag.orthegroh.de/news/monat/2026/10"],
+["AOK PLUS", "1. November 2026", "Sitzschalen (26A) plus 5,17 Prozent. Neuer Beitritt nicht nötig.", "Neue Preise einspielen und laufende Kostenvoranschläge prüfen.", "https://vertrag.orthegroh.de/news/monat/2026/10"],
+["Mobil Krankenkasse", "1. Januar 2027", "Plus 3,42 Prozent für Orthopädietechnik und Reha.", "Nach dem Abschlag bleiben 0,3 Prozent.", "https://vertrag.orthegroh.de/news/monat/2026/12"],
+["IKK classic", "1. Februar 2027", "Stundensatz für Einlagen, individuelle Orthesen und Beinprothesen laut Vertrag von 78 auf 87 Euro.", "Offen ist, ob die Obergrenze von 3,42 Prozent die Stufe kappt. Nach dem Abschlag wären es 84,39 Euro, gekappt nur 78,25 Euro. Beim Verband nachfragen.", "https://vertrag.orthegroh.de/news/monat/2026/2"],
+["AOK Sachsen-Anhalt", "spätestens 1. April 2027", "Neue Pauschalen für Rollatoren, Rollstühle, Pflegebetten und Lifter. Beitritt jederzeit möglich.", "Nur interessant nahe der Landesgrenze und mit eigenem Wiedereinsatz.", "https://ted.europa.eu/de/notice/-/detail/801825-2026"],
+["Kassen der GWQ", "endet 30. Juni 2027", "Vertrag für Bandagen, Orthesen, Beinprothesen und Brustprothesen läuft aus.", "Nachfolge früh beim Bundesinnungsverband erfragen.", "https://www.presseportal.de/pm/108324/6208720"]
+]</script>
 <!-- MELDUNGEN: eine Zeile je Meldung, wichtigste zuerst. d = Datum, e = Ebene, s = Gilt, Beschlossen oder Geplant, a = Bereiche, t = Titel, x = Text, f = Gefordert (optional), b = Für den Betrieb, r = Rechenbeispiel (optional), q = Quellen -->
 <script type="application/json" id="news">[
 {"d": "2026-11-20", "e": "Bund", "s": "Beschlossen", "a": ["Laden", "Werkstatt", "Reha", "Homecare"], "t": "Ab Januar 3 Prozent weniger je Hilfsmittel und höhere Zuzahlung", "x": "Das Beitragssatzstabilisierungsgesetz kürzt die Preise der gesetzlichen Kassen 2027 und 2028 um 3 Prozent. Die Zuzahlung steigt von 5 bis 10 auf 7,50 bis 15 Euro. Die Notfallreform verschiebt zusätzlich den Stichtag: Künftig zählt, wann die Rechnung bei der Kasse eingeht. Sie ist beschlossen, aber noch nicht verkündet.", "b": "Trifft das Ergebnis direkt, weil keine Kosten wegfallen. Liquidität im Januar einplanen: Verspätete Rechnungen aus 2026 werden ebenfalls gekürzt, sobald die Notfallreform verkündet ist.", "r": "400.000 Euro verspätete Rechnungen kosten 12.000 Euro.", "q": [["Bundesgesetzblatt 2026 I Nr. 228", "https://www.recht.bund.de/bgbl/1/2026/228/VO.html"], ["§ 127 SGB V", "https://www.gesetze-im-internet.de/sgb_5/__127.html"], ["AOK zu den Ausnahmen", "https://www.aok.de/gp/hilfsmittel/3-prozent-abschlag-was-hilfsmittelanbieter-ab-2027-beachten-muessen"], ["Stand der Notfallreform", "https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
@@ -336,34 +379,15 @@ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate
 const left=s=>Math.round((day(s)-today)/864e5);
 const when=n=>n<0?'vorbei':n===0?'heute':n===1?'morgen':'in '+n+' Tagen';
 const de=(n,k=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k});
-const O='https://vertrag.orthegroh.de/news/monat/2026/';
 
+const NEU=JSON.parse($('neu').textContent);$('stand').textContent=long(NEU.stand);$('neu-t').textContent='Neu am '+long(NEU.stand);$('neu-l').innerHTML=NEU.punkte.map(t=>`<li>${esc(t)}</li>`).join('');
 /* FRISTEN: Datum, Anzeige, Text, Quelle, 1 = darf oben auf der Seite stehen */
-const D=[
- ['2026-12-18','18. Dezember','Bundesrat berät das Pflegeneuordnungsgesetz (Pflegebox)','https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168',1],
- ['2026-12-22','22. Dezember','Landtag soll über den Haushalt 2027 und 2028 abstimmen','https://www.landtag.sachsen.de/download/publikationen/Sitzungskalender_2026_A1_Web.pdf',0],
- ['2026-12-31','31. Dezember','Rechnungen aus 2026 vollständig einreichen','https://dserver.bundestag.de/btd/21/086/2108629.pdf',1],
- ['2027-01-01','1. Januar 2027','3 Prozent Abschlag, höhere Zuzahlung, Mindestlohn 14,60 Euro','https://www.recht.bund.de/bgbl/1/2026/228/VO.html',1],
- ['2027-01-01','1. Januar 2027','Verfahrensordnung für Festbeträge muss beschlossen sein','https://www.gesetze-im-internet.de/sgb_5/__36.html',0],
- ['2027-01-13','13. Januar 2027','EU beginnt die Verhandlungen zur MDR-Reform','https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/',1],
- ['2027-01-29','29. Januar 2027','Bundesrat berät das Hilfsmittelgesetz HiB zum ersten Mal','https://www.aok.de/pp/gesetz/hib/',1],
- ['2027-02-01','1. Februar 2027','IKK classic: zweite Preisstufe im Vertrag Orthopädietechnik',O+'2',1],
- ['2027-04-01','1. April 2027','AOK Sachsen-Anhalt: spätester Start der neuen Verträge für Rehatechnik','https://ted.europa.eu/de/notice/-/detail/801825-2026',1],
- ['2027-04-30','April 2027','HiB soll in Kraft treten','https://www.aok.de/pp/gesetz/hib/',1],
- ['2027-06-30','30. Juni 2027','GWQ-Vertrag für Bandagen, Orthesen und Beinprothesen endet','https://www.presseportal.de/pm/108324/6208720',1],
- ['2027-07-01','1. Juli 2027','Elektronische Verordnung für Hilfsmittel nach geltendem Recht','https://www.gesetze-im-internet.de/sgb_5/__360.html',1],
- ['2027-10-01','1. Oktober 2027','Anschluss an die Telematikinfrastruktur wird Pflicht','https://www.gesetze-im-internet.de/sgb_5/__360.html',1]];
+const D=JSON.parse($('fristen-daten').textContent);
 $('next').innerHTML=D.filter(r=>r[4]&&left(r[0])>=0).slice(0,3).map(r=>`<li><b>${r[1]}<small>${when(left(r[0]))}</small></b><span>${esc(r[2])}</span></li>`).join('');
 $('dates').innerHTML=D.map(r=>`<li class="${left(r[0])<0?'past':''}"><b>${r[1]}</b><span><a href="${esc(r[3])}">${esc(r[2])}</a></span></li>`).join('');
 
 /* VERFAHREN: Ebene, Name, Kern, Schritte (d erledigt, c nächster), Einfluss */
-const P=[
- ['Bund','Hilfsmittelgesetz HiB','Rahmenvertrag, weniger Begehungen, neue Prüfungen.',[['Entwurf','3.11.2026','d'],['Kabinett','2.12.2026','d'],['Bundesrat','29.1.2027','c'],['Bundestag','offen',''],['Geplant in Kraft','April 2027','']],'<b>Bestes Zeitfenster: jetzt bis 29. Januar.</b> Über die Landesinnung an das Sozialministerium in Dresden, denn Sachsen stimmt im Bundesrat mit ab. Danach über Abgeordnete im Gesundheitsausschuss des Bundestags.'],
- ['Kassen','Neue Festbeträge','Der GKV-Spitzenverband legt fest, wie gerechnet wird.',[['Gesetz','29.7.2026','d'],['Entwurf','Mitte Okt. 2026','d'],['Beschluss','bis 1.1.2027','c'],['Genehmigung','offen',''],['Erste Überprüfung','binnen 3 Jahren','']],'<b>Fenster fast zu.</b> Letzter Hebel ist die Genehmigung durch das Bundesgesundheitsministerium. Weg: Bundesinnungsverband für Orthopädie-Technik, am besten mit eigenen Zahlen.'],
- ['EU','MDR-Reform','Einfachere Regeln für Hersteller von Medizinprodukten.',[['Vorschlag','Dez. 2025','d'],['Rat','8.12.2026','d'],['Parlament','16.12.2026','d'],['Verhandlungen','ab 13.1.2027','c'],['Einigung','bis Sommer 2027','']],'<b>Offen bis Sommer 2027.</b> Kurzer Weg aus Sachsen: Der Berichterstatter des Parlaments, Oliver Schenk (CDU), wurde über die sächsische CDU gewählt. <a href="https://www.europarl.europa.eu/meps/de/256979">Abgeordnetenseite</a>'],
- ['Bund','Digitalgesetz','Würde die elektronische Verordnung auf 2030 verschieben.',[['Bundesrat','25.9.2026','d'],['1. Lesung','8.10.2026','d'],['Ausschuss','läuft','c'],['Beschluss','offen','']],'<b>Offen.</b> Ansprechpartner sind die Mitglieder im Gesundheitsausschuss des Bundestags und die Fachverbände.'],
- ['Bund','Notfallreform','Ausschreibungen und neuer Stichtag beim Abschlag.',[['Bundestag','15.10.2026','d'],['Bundesrat','20.11.2026','d'],['Verkündung','offen','c'],['In Kraft','am Tag danach','']],'<b>Politisch entschieden.</b> Jetzt zählt, wie die Kassen die Regeln anwenden. Verbände können bei den gemeinsamen Empfehlungen zu Ausschreibungen mitreden.'],
- ['Bund','Pflegeneuordnungsgesetz','Pflegebox nur noch bis zum 25. Geburtstag.',[['Entwurf','9.10.2026','d'],['Bundestag','11.12.2026','d'],['Bundesrat','18.12.2026','c'],['Geplant in Kraft','1.1.2027','']],'<b>Fenster schließt am 18. Dezember.</b> Nur der Vermittlungsausschuss könnte den Text noch ändern.']];
+const P=JSON.parse($('verfahren-daten').textContent);
 $('proc').innerHTML=P.map(p=>`<article><div><h3><span>${p[0]}</span>${esc(p[1])}</h3><p>${esc(p[2])}</p></div><div><ol>${p[3].map(s=>`<li class="${s[2]}">${esc(s[0])}<small>${esc(s[1])}</small></li>`).join('')}</ol><p class="ein">${p[4]}</p></div></article>`).join('');
 
 /* MELDUNGEN */
@@ -376,13 +400,7 @@ for(const b of document.querySelectorAll('.ctl button'))b.addEventListener('clic
 $('suche').addEventListener('input',run);run();
 
 /* KASSENVERTRÄGE */
-const V=[
- ['Barmer und TK','1. November 2026','Höhere Preise und neue Anlagen. Folgeversorgungen bei Bandagen und Orthesen brauchen das Kennzeichen 10.','Kennzeichen in der Software prüfen, sonst drohen Absetzungen.',O+'10'],
- ['AOK PLUS','1. November 2026','Sitzschalen (26A) plus 5,17 Prozent. Neuer Beitritt nicht nötig.','Neue Preise einspielen und laufende Kostenvoranschläge prüfen.',O+'10'],
- ['Mobil Krankenkasse','1. Januar 2027','Plus 3,42 Prozent für Orthopädietechnik und Reha.','Nach dem Abschlag bleiben 0,3 Prozent.',O+'12'],
- ['IKK classic','1. Februar 2027','Stundensatz für Einlagen, individuelle Orthesen und Beinprothesen laut Vertrag von 78 auf 87 Euro.','Offen ist, ob die Obergrenze von 3,42 Prozent die Stufe kappt. Nach dem Abschlag wären es 84,39 Euro, gekappt nur 78,25 Euro. Beim Verband nachfragen.',O+'2'],
- ['AOK Sachsen-Anhalt','spätestens 1. April 2027','Neue Pauschalen für Rollatoren, Rollstühle, Pflegebetten und Lifter. Beitritt jederzeit möglich.','Nur interessant nahe der Landesgrenze und mit eigenem Wiedereinsatz.','https://ted.europa.eu/de/notice/-/detail/801825-2026'],
- ['Kassen der GWQ','endet 30. Juni 2027','Vertrag für Bandagen, Orthesen, Beinprothesen und Brustprothesen läuft aus.','Nachfolge früh beim Bundesinnungsverband erfragen.','https://www.presseportal.de/pm/108324/6208720']];
+const V=JSON.parse($('vertraege-daten').textContent);
 $('vt').innerHTML=V.map(r=>`<tr><td><a href="${r[4]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
 
 /* BILDER */
