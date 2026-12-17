@@ -39,11 +39,11 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
 @media(max-width:1000px){#next li{grid-template-columns:minmax(0,1fr)}#next small{display:inline;margin-left:10px}}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div{padding-right:16px}.hero svg{max-height:330px}.hero svg g.lab{display:none}nav{gap:20px}}
 </style>
-<nav aria-label="Abschnitte"><b>Branchenradar Hilfsmittel</b><a href="#verfahren">Verfahren</a><a href="#meldungen">Meldungen</a><a href="#fristen">Fristen</a><a href="#sachsen">Sachsen</a><a href="#quellen">Quellen</a></nav>
+<nav aria-label="Abschnitte"><b>Branchenradar Hilfsmittel</b><a href="#abschlag">Rechner</a><a href="#zahlen">Markt</a><a href="#verfahren">Verfahren</a><a href="#meldungen">Meldungen</a><a href="#vertraege">Verträge</a><a href="#fristen">Fristen</a><a href="#sachsen">Sachsen</a></nav>
 <header class="hero">
  <div>
   <h1>Was Brüssel, Berlin und Dresden für Sanitätshäuser ändern</h1>
-  <p>Gesetze, Behörden und Kassen im Blick, für Betriebe mit Hilfsmitteln, Prothesen und Orthesen in Sachsen. Jede Meldung mit Quelle und einer Einschätzung, was sie im Betrieb bedeutet.</p>
+  <p>Was sich ändert, bis wann zu handeln ist und was es kostet oder bringt. Für Betriebe mit Laden und eigener Werkstatt in Sachsen.</p>
   <ul id="next" aria-label="Die nächsten Termine"></ul>
  </div>
  <figure aria-label="Zeichnung einer Oberschenkelprothese mit Schaft, Kniegelenk, Rohradapter und Prothesenfuß">
@@ -74,20 +74,125 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
 </header>
 
 <style>
-#verfahren{background:var(--soft)}
-#proc{margin-top:30px;display:grid;gap:34px}
+.band+.band,header+.band{border-top:1px solid var(--line)}
+.tag{display:inline-block;font:600 14px/1 Barlow,sans-serif;padding:5px 8px;border:1.5px solid var(--ink);border-radius:3px;margin-right:6px}
+.tag.gilt{background:var(--ink);color:#fff}.tag.beschlossen{background:#fff}.tag.geplant{border-style:dashed}
+.todo{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.todo li{border-top:6px solid var(--hot);padding-top:14px;font-size:16px}.todo h3{margin-bottom:8px}
+@media(max-width:1000px){.todo{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.todo{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<section class="band" id="jetzt"><div class="in">
+ <h2>Bis Silvester erledigen</h2>
+ <ul class="todo">
+  <li><h3>Offene Rechnungen vollständig einreichen</h3>Mit Verordnung, Bestätigung und allen Nachweisen. Fehlt etwas, kann der Januar zählen.</li>
+  <li><h3>Preise für Einlagen und Kompression prüfen</h3>Wo der Vertrag nur auf den Festbetrag verweist, ab Januar 3,09 Prozent aufschlagen. Sonst geht Geld verloren.</li>
+  <li><h3>Zuzahlung umstellen</h3>Ab 1. Januar mindestens 7,50 und höchstens 15 Euro je Hilfsmittel. Kasse, Aushang und Schulung anpassen.</li>
+  <li><h3>Kunden der Pflegebox anrufen</h3>Ab 25 Jahren soll die Pflegekasse nicht mehr zahlen. Wer selbst zahlen will, braucht jetzt ein Angebot.</li>
+ </ul>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 60px;margin-top:30px;align-items:start}
+.calc label{display:block;font-weight:500;margin-bottom:22px}.calc label span{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.calc output{flex:none;font:700 21px "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
+.calc input{width:100%;height:30px;accent-color:var(--hot);margin:0}
+.res{background:var(--skin);padding:26px 28px}.res b{display:block;font:700 clamp(40px,5.4vw,64px)/1 "Barlow Semi Condensed",Barlow,sans-serif;margin:4px 0 6px}
+.res dl{margin:20px 0 0;display:grid;gap:0}.res dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #d9ae8e}.res dt{font-size:16px}.res dd{margin:0;font-weight:600;white-space:nowrap}
+.small{font-size:15px;color:var(--mute);margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:46px}.three>div{border-top:2px solid var(--ink);padding-top:14px}.three p,.three li{font-size:16px}.three ul{margin:10px 0 0;padding-left:1.1em}.three li{margin-bottom:6px}
+.bar3{display:flex;gap:2px;height:22px;margin:14px 0 4px}.bar3 i{display:block;background:var(--ink)}.bar3 i:last-child{border-radius:0 4px 4px 0}.bar3 .h{background:var(--hot)}
+@media(max-width:860px){.calc,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="abschlag"><div class="in">
+ <h2>Was der Abschlag kostet</h2>
+ <p class="sub">2027 und 2028 ziehen die gesetzlichen Kassen 3 Prozent vom Vertragspreis ab. Die Regler zeigen die Folge für den eigenen Betrieb.</p>
+ <div class="calc">
+  <form onsubmit="return false">
+   <label><span>Umsatz mit gesetzlichen Kassen im Jahr <output id="o1"></output></span><input id="c1" type="range" min="0.5" max="20" step="0.1" value="6"></label>
+   <label><span>Davon Positionen mit Ausgleich von 3,09 Prozent <output id="o2"></output></span><input id="c2" type="range" min="0" max="50" step="1" value="0"></label>
+   <label><span>Rechnungen aus 2026, die erst im Januar ankommen <output id="o3"></output></span><input id="c3" type="range" min="0" max="2000" step="10" value="400"></label>
+  </form>
+  <div class="res" aria-live="polite">Abschlag pro Jahr<b id="r1"></b>
+   <dl><div><dt>Zwei Jahre zusammen</dt><dd id="r2"></dd></div><div><dt>Entspricht Werkstattstunden zu 78 Euro</dt><dd id="r3"></dd></div><div><dt>Verspätete Rechnungen aus 2026</dt><dd id="r4"></dd></div></dl>
+  </div>
+ </div>
+ <p class="small">Rechenbeispiel mit eigenen Annahmen, kein amtlicher Wert. 78 Euro ist der Stundensatz der IKK classic für Beinprothesen im Jahr 2026. Die eingegebenen Zahlen verlassen das Gerät nicht.</p>
+ <div class="three">
+  <div><h3>Hier wird gekürzt</h3><div class="bar3" aria-hidden="true"><i style="width:97%"></i><i class="h" style="width:3%"></i></div><p>Aus 100 Euro werden 97 Euro.</p><ul><li>Vertragspreise und Pauschalen</li><li>Wiederkehrende Einzellieferungen</li><li>Pflegehilfsmittel</li></ul></div>
+  <div><h3>Hier vorher aufschlagen</h3><div class="bar3" aria-hidden="true"><i style="width:100%"></i></div><p>103,09 Euro abrechnen, 100 Euro bekommen.</p><ul><li>Einlagen und Kompression, wenn der Vertrag nur auf den Festbetrag verweist</li><li>Fremdkosten, die mit Originalrechnung weitergereicht werden</li><li>Rückholungen, die der Vertrag getrennt vergütet</li></ul></div>
+  <div><h3>Hier gilt das Gesetz nicht</h3><p style="margin-top:14px">§ 127 SGB V regelt nur Verträge mit gesetzlichen Krankenkassen.</p><ul><li>Berufsgenossenschaften</li><li>Rentenversicherung</li><li>Privatversicherte und Selbstzahler</li></ul><p>Einschätzung: Verträge prüfen, die auf Kassenpreise verweisen. Dort kann der Abschlag trotzdem ankommen.</p></div>
+ </div>
+ <p class="small" style="max-width:80ch"><b>Welcher Tag zählt?</b> Nach geltendem Recht der Beginn der Versorgung. Die beschlossene Notfallreform stellt auf den Eingang der Rechnung um. Verkündet war sie am 17. Dezember noch nicht. Quellen: <a href="https://www.gesetze-im-internet.de/sgb_5/__127.html">§ 127 SGB V</a>, <a href="https://www.aok.de/gp/hilfsmittel/3-prozent-abschlag-was-hilfsmittelanbieter-ab-2027-beachten-muessen">AOK zu den Ausnahmen</a>, <a href="https://dserver.bundestag.de/btd/21/086/2108629.pdf">Notfallreform, Drs. 21/8629</a></p>
+</div></section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 56px;margin-top:40px}
+.figs figure{margin:0}.w12{grid-column:span 12}.w7{grid-column:span 7}.w5{grid-column:span 5}
+.figs h3{font-size:26px}.figs figcaption p{font-size:16px;color:var(--mute);margin-top:6px}
+.plot{margin-top:18px;position:relative}.plot svg{display:block;width:100%;overflow:visible}.plot text{font:500 14px Barlow,sans-serif;fill:#565b66}.plot text.v{font-weight:600;font-size:16px;fill:#17191e}.plot text.big{font:700 22px "Barlow Semi Condensed",Barlow,sans-serif;fill:#17191e}
+.plot .hit{fill:transparent;cursor:default}.plot .hit:hover,.plot .hit:focus{fill:rgba(23,25,30,.05);outline:none}.plot .hit:focus-visible{stroke:var(--hot);stroke-width:2}
+.figs .mean{font-size:16px;margin-top:14px}.figs details{margin-top:10px;font-size:15px}.figs summary{cursor:pointer;color:var(--mute);min-height:28px}
+.figs details table{margin-top:8px;font-size:15px}.figs details th,.figs details td{padding:6px 12px 6px 0;font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:14px}.leg i{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px;border-radius:2px}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:460px;margin-top:20px}.dots i{aspect-ratio:1;border-radius:50%;border:1.5px solid #a9a39b}.dots i.on{background:var(--hot);border-color:var(--hot)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#17191e;color:#fff;font:15px/1.4 Barlow,sans-serif;padding:8px 12px;border-radius:4px;max-width:250px;opacity:0;white-space:pre-line}
+#pg{margin-top:18px}#pg .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 8em 8em;gap:4px 18px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+#pg .hd{font-size:15px;color:var(--mute);border-bottom:2px solid var(--ink)}#pg .n{text-align:right;font-variant-numeric:tabular-nums}#pg .b{display:flex;align-items:center;gap:8px;font-weight:600}#pg .b i{display:block;height:16px;background:#a9a39b;border-radius:0 4px 4px 0}#pg .p .b i{background:var(--hot)}#pg .p{font-weight:600}
+.mo{display:none}@media(max-width:640px){.mo{display:inline}}@media(max-width:900px){.w7,.w5{grid-column:span 12}.figs{gap:52px 0}}
+@media(max-width:640px){#pg .hd{display:none}#pg .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#pg .r>:nth-child(-n+2){grid-column:1/-1}#pg .n{text-align:left;font-size:15px;font-weight:400;color:var(--mute)}}
+</style>
+<section class="band" id="zahlen"><div class="in">
+ <h2>Markt und Prognose in sechs Bildern</h2>
+ <p class="sub">Amtliche Zahlen und Branchenumfragen. Eigene Rechnungen sind gekennzeichnet.</p>
+ <div class="figs">
+  <figure class="w12"><figcaption><h3>Vom Preisplus 2027 bleiben 0,3 Prozent</h3><p>Veränderungsrate nach § 71 SGB V in Prozent. Sie ist der Maßstab für Preisrunden mit den Kassen, 2027 laut Vertragsnachrichten die Obergrenze.</p></figcaption>
+   <div class="plot" id="g1"></div><div class="leg"><span><i style="background:#17191e"></i>Bleibt im Betrieb</span><span><i style="background:#f4d6bf"></i>Frisst der Abschlag 2027</span></div>
+   <p class="mean"><b>Für den Betrieb:</b> Der Mindestlohn steigt zugleich um 5,0 Prozent. Wer nahe daran zahlt, verliert 2027 Marge, selbst wenn der Vertrag voll erhöht wird.</p>
+   <details><summary>Zahlen und Quellen</summary><div id="t1"></div><p class="small">Veränderungsraten: <a href="https://www.gkv-spitzenverband.de/krankenversicherung/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/gl_veraenderungsrate.jsp">GKV-Spitzenverband</a>, <a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/Veraenderungsrate_2027.pdf">Bekanntmachung 2027</a>. Mindestlohn: <a href="https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010">Bundesregierung</a>. Rest 2027 selbst gerechnet: 1,0342 mal 0,97.</p></details></figure>
+
+  <figure class="w7"><figcaption><h3>Sachsen schrumpft, die wichtigste Kundschaft wächst</h3><p>Einwohner nach Alter, 2024 = 100. Vorausberechnung bis 2045, mittlere Variante.</p></figcaption>
+   <div class="plot" id="g2"></div>
+   <p class="mean"><b>Für den Betrieb:</b> Bei den 75- bis 84-Jährigen kommen bis 2040 rund 74.000 Menschen dazu. Ab 85 gibt es um 2035 eine Delle. Filialen und Homecare also nicht mit einer geraden Linie planen.</p>
+   <details><summary>Zahlen und Quellen</summary><div id="t2"></div><p class="small"><a href="https://bevoelkerungsmonitor.sachsen.de/download/RBV%20Sachsen/statistik-sachsen_rbv_freistaat_sachsen.pdf">Statistisches Landesamt Sachsen, 9. Regionalisierte Bevölkerungsvorausberechnung</a>, Variante 2. Index selbst gerechnet.</p></details></figure>
+
+  <figure class="w5"><figcaption><h3>100 freie Stellen, 16 Bewerber</h3><p>Orthopädietechnik, Gesellen und Meister auf Arbeitsuche je 100 offene Stellen.</p></figcaption>
+   <div class="dots" id="g3" role="img" aria-label="16 von 100 Punkten sind gefüllt"></div>
+   <p class="mean"><b>Für den Betrieb:</b> Ausbilden ist sicherer als suchen. Die Zahl der Auszubildenden fiel von 1.603 im Jahr 2019 auf 1.448 im Jahr 2023.</p>
+   <p class="small"><a href="https://zdh.de/fileadmin/Oeffentlich/UDH/Themen/Gesundheitshandwerke/2025_Branchenreport_der_Gesundheitshandwerke.pdf">Branchenreport der Gesundheitshandwerke 2025</a>, Seiten 22 und 31. Angabe der Verbände, für die Stellenzahl nennt der Bericht keine Quelle.</p>
+   <h3 style="margin-top:36px;font-size:23px">Mehr Ältere heißt nicht mehr Prothesen</h3><p class="mean" style="margin-top:8px">Hohe Amputationen wegen Diabetes gingen von 2015 bis 2022 zurück: bei Männern von 18,6 auf 17,5 und bei Frauen von 6,8 auf 5,2 je 100.000 Einwohner.</p><p class="small" style="margin-top:8px"><a href="https://edoc.rki.de/handle/176904/11641.2">Robert Koch-Institut</a></p></figure>
+
+  <figure class="w12"><figcaption><h3>Prothesen: 0,15 Prozent der Fälle, 3,7 Prozent des Geldes</h3><p>Ausgaben der gesetzlichen Kassen 2025 in Millionen Euro, ausgewählte Produktgruppen.</p></figcaption>
+   <div id="pg"></div>
+   <p class="mean"><b>Für den Betrieb:</b> Einlagen und Orthesen leben von der Menge, Prothesen vom einzelnen Fall. Eine abgelehnte Prothese wiegt im Schnitt so viel wie 73 Einlagenversorgungen.</p>
+   <p class="small"><a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/hilfsmittel/mehrkostenberichte/2026-07_8.Mehrkostenbericht-Hilfsmittel.pdf">GKV-Spitzenverband, 8. Mehrkostenbericht</a>, Anhang I. Anteile selbst gerechnet, bezogen auf 31,9 Millionen Fälle und 12,12 Milliarden Euro.</p></figure>
+
+  <figure class="w5"><figcaption><h3>Kassenausgaben steigen auf gut 12 Milliarden</h3><p>Ausgaben der gesetzlichen Kassen für Hilfsmittel in Milliarden Euro.</p></figcaption>
+   <div class="plot" id="g4"></div>
+   <p class="mean"><b>Für den Betrieb:</b> Beide Seiten nutzen diese Zahl. Kassen zeigen auf plus 41 Prozent seit 2019. Anbieter können entgegnen: 2026 wuchsen Hilfsmittel bis September um 4,3 Prozent, alle Leistungen um 7,1 Prozent.</p>
+   <details><summary>Zahlen und Quellen</summary><div id="t4"></div><p class="small"><a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/hilfsmittel/mehrkostenberichte/2026-07_8.Mehrkostenbericht-Hilfsmittel.pdf">8. Mehrkostenbericht</a>, <a href="https://www.bundesgesundheitsministerium.de/ministerium/meldungen/finanzentwicklung-gkv-1-bis-3-quartal-2026">Bundesgesundheitsministerium</a>. Der Wert 2026 ist eine eigene Hochrechnung: 12,12 Milliarden mal 1,043.</p></details></figure>
+
+  <figure class="w7"><figcaption><h3>Die Stimmung kippt: Geschäftsklima fällt von 119 auf 106</h3><p>Gesundheitshandwerke, Anteil positiver minus negativer Antworten in Prozentpunkten.</p></figcaption>
+   <div class="plot" id="g5"></div><div class="leg"><span><i style="background:#a9a39b;border-radius:50%"></i>3. Quartal 2025</span><span><i style="background:#c9321c;border-radius:50%"></i>3. Quartal 2026</span></div>
+   <p class="mean"><b>Für den Betrieb:</b> Am stärksten gefallen sind Erwartungen und Auftragsbestand, die Beschäftigung hält sich. Der Vorsprung vor dem gesamten Handwerk mit 105 Punkten ist fast weg.</p>
+   <details><summary>Zahlen und Quellen</summary><div id="t5"></div><p class="small"><a href="https://www.zdh.de/fileadmin/Oeffentlich/Wirschaft_Energie_Umwelt/Themen/Konjunkturberichte/2026/2026-3/ZDH_Konjunkturbericht.pdf">Zentralverband des Deutschen Handwerks, Konjunkturbericht 3. Quartal 2026</a>. Befragt werden auch Augenoptiker, Hörakustiker, Schuh- und Zahntechniker. Über 100 Punkten überwiegt beim Geschäftsklima das Positive.</p></details></figure>
+ </div>
+</div></section>
+<div id="tip" role="status"></div>
+
+<style>
+#proc{margin-top:30px;display:grid;gap:40px}
 #proc article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px 40px;align-items:start}
 #proc h3 span{display:block;font:500 15px Barlow,sans-serif;color:var(--mute);margin-bottom:4px}
 #proc p{font-size:16px;margin-top:6px}
 #proc ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 #proc li{border-top:10px solid #cfc9c1;padding:8px 6px 0 0;font-size:15px;line-height:1.3;color:var(--mute)}
 #proc li.d{border-color:var(--ink);color:var(--ink)}#proc li.c{border-color:var(--hot);color:var(--ink);font-weight:600}
-#proc small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+#proc small{display:block;font-size:14px;font-weight:400;color:var(--mute)}#proc .ein{margin-top:14px;max-width:none}
 @media(max-width:820px){#proc article{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#proc ol{grid-auto-flow:row;gap:0}#proc li{border-top:0;border-left:10px solid #cfc9c1;padding:6px 0 8px 14px}}
 </style>
 <section class="band" id="verfahren"><div class="in">
- <h2>Fünf Verfahren, die den Betrieb treffen</h2>
+ <h2>Sechs Verfahren und wer noch etwas bewegen kann</h2>
  <p class="sub">Schwarz ist erledigt, rot ist der nächste Schritt, grau steht noch aus.</p>
  <div id="proc"></div>
 </div></section>
@@ -100,81 +205,85 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
 #cnt{color:var(--mute);font-size:15px;margin-bottom:8px}
 #list article{display:grid;grid-template-columns:8.5em minmax(0,1.55fr) minmax(0,1fr);gap:10px 34px;padding:28px 0;border-top:1px solid var(--line)}
 #list article[hidden]{display:none}
-#list .m{font-size:15px;color:var(--mute)}#list .m b{display:block;color:var(--ink);font-size:17px;font-weight:600}
-#list h3+p{margin-top:10px}#list .q{font-size:15px;color:var(--mute);margin-top:12px}
-#list aside{background:var(--skin);padding:16px 18px;font-size:16px;line-height:1.5;align-self:start}#list aside b{display:block;font-weight:600}
-@media(max-width:900px){#list article{grid-template-columns:minmax(0,1fr)}#list .m b{display:inline;margin-right:8px}}
+#list .m{font-size:15px;color:var(--mute)}#list .m b{display:block;color:var(--ink);font-size:17px;font-weight:600}#list .m .tag{color:var(--ink);margin:8px 0 8px}#list .m .tag.gilt{color:#fff}#list .m span:last-child{display:block}
+#list h3+p,#list p+p{margin-top:10px}#list .q{font-size:15px;color:var(--mute);margin-top:12px}
+#list aside{background:var(--skin);padding:16px 18px;font-size:16px;line-height:1.5;align-self:start}#list aside b{display:block;font-weight:600}#list aside p+p{margin-top:10px}
+@media(max-width:900px){#list article{grid-template-columns:minmax(0,1fr)}#list .m b{display:inline;margin-right:8px}#list .m .tag{margin:0 8px}#list .m span:last-child{display:inline}}
 </style>
 <section class="band" id="meldungen"><div class="in">
  <h2>Meldungen</h2>
- <div class="ctl" role="group" aria-label="Meldungen filtern"><button type="button" data-f="" aria-pressed="true">Alle</button><button type="button" data-f="EU" aria-pressed="false">EU</button><button type="button" data-f="Bund" aria-pressed="false">Bund</button><button type="button" data-f="Sachsen" aria-pressed="false">Sachsen</button><button type="button" data-f="Kassen" aria-pressed="false">Kassen</button><input id="suche" type="search" placeholder="Stichwort, z. B. Prothese" aria-label="Meldungen durchsuchen"></div>
+ <p class="sub">Oben steht, was im Betrieb am meisten Geld bewegt. „Beschlossen“ heißt: Das Gesetz steht, wirkt aber erst später. „Geplant“ kann sich noch ändern.</p>
+ <div class="ctl" role="group" aria-label="Meldungen nach Bereich filtern"><button type="button" data-f="" aria-pressed="true">Alle</button><button type="button" data-f="Laden" aria-pressed="false">Laden</button><button type="button" data-f="Werkstatt" aria-pressed="false">Werkstatt</button><button type="button" data-f="Reha" aria-pressed="false">Reha</button><button type="button" data-f="Homecare" aria-pressed="false">Homecare</button><input id="suche" type="search" placeholder="Stichwort, z. B. Prothese" aria-label="Meldungen durchsuchen"></div>
  <p id="cnt" aria-live="polite"></p>
  <div id="list"></div>
 </div></section>
 
+<style>table{border-collapse:collapse;width:100%;margin-top:26px;font-size:16px}
+th,td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;border-bottom:2px solid var(--ink)}
+@media(max-width:720px){.stack thead{display:none}.stack tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}}</style>
+<section class="band" id="vertraege"><div class="in">
+ <h2>Kassenverträge: was sich an Preisen und Regeln ändert</h2>
+ <table class="stack"><thead><tr><th>Kasse</th><th>Ab wann</th><th>Änderung</th><th>Für den Betrieb</th></tr></thead><tbody id="vt"></tbody></table>
+ <p class="small" style="max-width:80ch">Nicht amtlich. Die Angaben stammen meist aus den öffentlichen Vertragsnachrichten der Leistungsgemeinschaft ORTHEGROH. Verbindlich ist die eigene Vertragsdatei. Nicht gefunden: Preise der AOK PLUS für Beinprothesen im Jahr 2027.</p>
+</div></section>
+
 <style>
-#fristen{background:var(--ink);color:#fff}#fristen .sub{color:#c9ccd2}
 #dates{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-#dates li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid #4a4e58}
-#dates b{font:700 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--skin)}
-#dates a:hover{color:var(--skin)}#dates li.past{opacity:.6}
+#dates li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}
+#dates b{font:700 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#dates li.past{opacity:.55}
 @media(max-width:860px){#dates{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#dates li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="fristen"><div class="in">
  <h2>Fristen und Termine</h2>
- <p class="sub">Die nächste harte Frist ist der Jahreswechsel.</p>
  <ul id="dates"></ul>
 </div></section>
 
 <style>
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:30px}
 .who div{border-top:6px solid var(--skin);padding-top:14px}.who p{margin-top:8px;font-size:16px}
-@media(max-width:720px){.who{grid-template-columns:minmax(0,1fr)}}
+.kurz{list-style:none;margin:20px 0 0;padding:0}.kurz li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+@media(max-width:720px){.who{grid-template-columns:minmax(0,1fr)}.kurz li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="sachsen"><div class="in">
- <h2>Wer in Sachsen zuständig ist</h2>
+ <h2>Sachsen kurz notiert</h2>
+ <ul class="kurz">
+  <li><span><span class="tag geplant">Geplant</span></span><span><b>Landeshaushalt 2027 und 2028.</b> Der Landtag soll am 22. Dezember abstimmen. Der Entwurf umfasst rund 53,5 Milliarden Euro. <a href="https://medienservice.sachsen.de/medien/news/1098565/download_pdf">Staatsregierung</a>, <a href="https://www.landtag.sachsen.de/download/publikationen/Sitzungskalender_2026_A1_Web.pdf">Sitzungskalender des Landtags</a></span></li>
+  <li><span><span class="tag beschlossen">Beschlossen</span></span><span><b>Krankenhausplan ab 1. Januar 2027.</b> Künstliche Knie- und Hüftgelenke werden an weniger Häusern eingesetzt. Für die Versorgung nach der Entlassung lohnt die Frage, welche Klinik im Einzugsgebiet weiter operiert. <a href="https://www.medienservice.sachsen.de/medien/news/1101902">Medienservice Sachsen</a></span></li>
+  <li><span><span class="tag geplant">Geplant</span></span><span><b>Weniger Nachweispflichten im Landesrecht ab September 2027.</b> Anträge gelten dann meist nach drei Monaten als genehmigt. Pflichten aus SGB V und MDR bleiben. <a href="https://www.medienservice.sachsen.de/medien/news/1100904">Medienservice Sachsen</a></span></li>
+  <li><span><span class="tag gilt">Gilt</span></span><span><b>3.000 Euro Meisterbonus,</b> rückwirkend für Abschlüsse ab 1. Januar 2026. Antrag spätestens ein Jahr nach dem Prüfungsergebnis. <a href="https://www.hwk-dresden.de/ausbildung/foerderung/meisterbonus.html">Handwerkskammer Dresden</a></span></li>
+ </ul>
+ <h3 style="margin-top:48px;font-size:28px">Wer zuständig ist</h3>
  <div class="who">
-  <div><h3>Landesdirektion Sachsen</h3><p>Vollzieht das Medizinprodukterecht im Freistaat. Sie ist damit die Aufsicht für Betriebe, die Prothesen und Orthesen nach Maß herstellen. <a href="https://revosax.sachsen.de/vorschrift/19343">Sächsische Medizinprodukteverordnung, § 1</a></p></div>
-  <div><h3>Staatsbetrieb für Mess- und Eichwesen</h3><p>Überwacht Betriebe, die Medizinprodukte mit vorgeschriebener messtechnischer Kontrolle betreiben oder anwenden (Anlage 2 der Medizinprodukte-Betreiberverordnung). Die Fassung gilt seit 28.12.2025. <a href="https://revosax.sachsen.de/vorschrift/19343">Dieselbe Verordnung, § 2</a></p></div>
-  <div><h3>AOK PLUS</h3><p>Schließt die Hilfsmittelverträge für Sachsen und Thüringen. Partner sind unter anderem die Landesinnung für Orthopädie-Technik Sachsen und der Fachverband für Orthopädie- und Rehabilitations-Technik Sachsen, Thüringen. <a href="https://www.aok.de/gp/vertraege/hilfsmittelversorgung/orthopaedie-und-rehatechnik">Vertragsübersicht der AOK</a></p></div>
-  <div><h3>Sächsischer Landtag</h3><p>Berät Landesgesetze. Drucksachen und Anfragen stehen im Dokumentationssystem EDAS und lassen sich dort nach Stichwort suchen. <a href="https://edas.landtag.sachsen.de/">EDAS öffnen</a></p></div>
+  <div><h3>Landesdirektion Sachsen</h3><p>Vollzieht das Medizinprodukterecht. Sie ist damit die Aufsicht für Betriebe, die Prothesen und Orthesen nach Maß herstellen. <a href="https://revosax.sachsen.de/vorschrift/19343">Sächsische Medizinprodukteverordnung, § 1</a></p></div>
+  <div><h3>Staatsbetrieb für Mess- und Eichwesen</h3><p>Überwacht Betriebe, die Medizinprodukte mit vorgeschriebener messtechnischer Kontrolle betreiben oder anwenden. <a href="https://revosax.sachsen.de/vorschrift/19343">Dieselbe Verordnung, § 2</a></p></div>
+  <div><h3>AOK PLUS</h3><p>Schließt die Hilfsmittelverträge für Sachsen und Thüringen, unter anderem mit der Landesinnung für Orthopädie-Technik Sachsen. <a href="https://www.aok.de/gp/vertraege/hilfsmittelversorgung/orthopaedie-und-rehatechnik">Vertragsübersicht</a></p></div>
+  <div><h3>Sächsischer Landtag</h3><p>Berät Landesgesetze. Drucksachen und Anfragen stehen im Dokumentationssystem EDAS. <a href="https://edas.landtag.sachsen.de/">EDAS öffnen</a></p></div>
  </div>
 </div></section>
 
-<style>
-#quellen{background:var(--soft)}table{border-collapse:collapse;width:100%;margin-top:26px;font-size:16px}
-th,td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid #d4cec6;vertical-align:top}th{font-weight:600;border-bottom:2px solid var(--ink)}
-footer{background:var(--skin)}footer p{max-width:80ch;font-size:16px}footer p+p{margin-top:8px}
-@media(max-width:640px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid #d4cec6}td{border:0;padding:2px 0}td:first-child{font-weight:600}}
-</style>
+<style>footer{background:var(--skin)}footer p{max-width:80ch;font-size:16px}footer p+p{margin-top:8px}.open{margin:14px 0 0;padding-left:1.1em;font-size:16px;max-width:80ch}.open li{margin-bottom:6px}</style>
 <section class="band" id="quellen"><div class="in">
- <h2>Woher die Meldungen kommen</h2>
- <p class="sub">Amtliche Quellen zuerst, Fachpresse als Ergänzung.</p>
- <table><thead><tr><th>Quelle</th><th>Ebene</th><th>Was sie liefert</th><th>Abruf</th></tr></thead><tbody id="src"></tbody></table>
+ <h2>Quellen und offene Punkte</h2>
+ <h3 style="margin-top:26px">Noch nicht belegt</h3>
+ <ul class="open"><li>Was das EU-Parlament am 16. Dezember genau zu Sonderanfertigungen beschlossen hat. Der Text war nicht abrufbar.</li><li>Ob die Verfahrensordnung für Festbeträge schon beschlossen ist und welche Produktgruppen zuerst kommen.</li><li>Was der Anschluss an die Telematikinfrastruktur einen Betrieb mit mehreren Filialen kostet.</li><li>Tariflöhne in der Orthopädietechnik in Sachsen und Förderung für die Nachfolge.</li></ul>
+ <table class="stack"><thead><tr><th>Quelle</th><th>Ebene</th><th>Was sie liefert</th><th>Abruf</th></tr></thead><tbody id="src"></tbody></table>
 </div></section>
 <footer class="band"><div class="in">
- <p><b>Stand: 17. Dezember 2026.</b> Die Hinweise unter „Für den Betrieb“ sind redaktionelle Einschätzungen und keine Rechtsberatung. Verbindlich sind die verlinkten Originaltexte.</p>
+ <p><b>Stand: 17. Dezember 2026.</b> Hinweise unter „Für den Betrieb“ und alle Rechenbeispiele sind redaktionelle Einschätzungen und keine Rechtsberatung. Verbindlich sind die verlinkten Originaltexte.</p>
  <p>Nicht enthalten sind kostenpflichtige Fachdienste und interne Rundschreiben der Verbände.</p>
 </div></footer>
 
-<!-- MELDUNGEN: eine Zeile je Meldung. d = Datum, e = Ebene (EU, Bund, Sachsen, Kassen), t = Titel, x = Text, b = Für den Betrieb, q = Quellen -->
+<!-- MELDUNGEN: eine Zeile je Meldung, wichtigste zuerst. d = Datum, e = Ebene, s = Gilt, Beschlossen oder Geplant, a = Bereiche, t = Titel, x = Text, f = Gefordert (optional), b = Für den Betrieb, r = Rechenbeispiel (optional), q = Quellen -->
 <script type="application/json" id="news">[
-{"d":"2026-12-16","e":"EU","t":"EU-Parlament stimmt für einfachere Regeln bei Medizinprodukten","x":"492 Abgeordnete stimmten für die Reform der Medizinprodukteverordnung (MDR), 104 enthielten sich. Der Rat hatte seine Linie am 8. Dezember festgelegt. Die Verhandlungen zwischen Parlament, Rat und Kommission beginnen am 13. Januar, ein Ergebnis soll bis zur Sommerpause stehen.","b":"Noch ändert sich nichts. Prothesen und Orthesen nach Maß sind Sonderanfertigungen nach der MDR. Was die Reform dort an Dokumentation streicht, entscheidet sich erst in den Verhandlungen.","q":[["Pharmazeutische Zeitung","https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/"],["Verfahrensakte 2025/0404 (EU-Parlament)","https://oeil.secure.europarl.europa.eu/oeil/de/procedure-file?reference=2025/0404(COD)"],["Verlag Orthopädie-Technik zu Sonderanfertigungen","https://360-ot.de/biv-ot-kritisiert-mdr-abhandlung-des-dhi/"]]},
-{"d":"2026-12-15","e":"Bund","t":"Bundesregierung will an der Präqualifizierung festhalten, aber entlasten","x":"Der Bundesrat hatte im Juni längere Prüfintervalle und Begehungen nur bei konkretem Anlass gefordert. Die Regierung antwortet nun: Ganz ohne wiederkehrende Kontrollen geht es aus ihrer Sicht nicht. Das Gesundheitsministerium arbeitet aber an Maßnahmen, die auch das Verfahren nach § 126 SGB V betreffen. Termine nennt sie nicht.","b":"Nachweise und Begehungen weiter wie bisher einplanen. Die konkrete Entlastung steckt im Gesetzentwurf HiB, dort sollen anlasslose Begehungen während der Laufzeit entfallen.","q":[["Antwort der Bundesregierung, zu Drs. 246/26 (B)","https://dserver.bundestag.de/brd/2026/0246-26B(zu).pdf"],["Beschluss des Bundesrates, Drs. 246/26 (B)","https://dserver.bundestag.de/brd/2026/0246-26B.pdf"]]},
-{"d":"2026-12-15","e":"Sachsen","t":"Neuer Krankenhausplan gilt ab 1. Januar 2027","x":"Das Kabinett hat den Plan abschließend behandelt, die Häuser haben ihre Bescheide. Das Netz bleibt bei 76 Krankenhäusern. Komplexe Eingriffe werden stärker gebündelt, darunter der Einsatz künstlicher Knie- und Hüftgelenke. Betroffen ist laut Ministerium weniger als 1 Prozent der Behandlungen.","b":"Prüfen, welche Kliniken im Einzugsgebiet künftig Knie und Hüfte operieren. Dort entsteht der Bedarf an Orthesen, Gehhilfen und Reha-Technik nach der Entlassung.","q":[["Medienservice Sachsen","https://www.medienservice.sachsen.de/medien/news/1101902"]]},
-{"d":"2026-12-11","e":"Bund","t":"Pflegebox soll ab 25 Jahren keine Kassenleistung mehr sein","x":"Der Bundestag hat das Pflegeneuordnungsgesetz mit 305 zu 269 Stimmen beschlossen. Zum Verbrauch bestimmte Pflegehilfsmittel, bisher bis 42 Euro im Monat, zahlt die Pflegekasse dann nur noch bis zum 25. Geburtstag. Der Bundesrat berät am 18. Dezember. Zustimmen muss er nicht, er kann aber den Vermittlungsausschuss anrufen. Geplanter Start ist der 1. Januar 2027.","b":"Bestandskunden früh informieren, Preise für Selbstzahler kalkulieren und die Lieferungen im Dezember sauber abrechnen.","q":[["Bundestag","https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-pflegeneuordnung-1243524"],["Drs. 21/9687","https://dserver.bundestag.de/btd/21/096/2109687.pdf"],["Stand im DIP","https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168"]]},
-{"d":"2026-12-04","e":"Kassen","t":"Ausgaben für Hilfsmittel wachsen langsamer als der Rest","x":"In den ersten drei Quartalen 2026 gaben die gesetzlichen Kassen 4,3 Prozent mehr für Hilfsmittel aus, ein Plus von 395 Millionen Euro. Die Leistungsausgaben insgesamt stiegen um 7,1 Prozent.","b":"Ein gutes Argument in Vertragsverhandlungen: Hilfsmittel sind nicht der Kostentreiber.","q":[["Bundesgesundheitsministerium","https://www.bundesgesundheitsministerium.de/ministerium/meldungen/finanzentwicklung-gkv-1-bis-3-quartal-2026"]]},
-{"d":"2026-12-02","e":"Bund","t":"Kabinett beschließt Gesetz zur Modernisierung der Hilfsmittelversorgung (HiB)","x":"GKV-Spitzenverband und Anbieter sollen einen Rahmenvertrag über Verwaltungsabläufe schließen, damit sich Einzelverträge auf Preis und Qualität beschränken. Anlasslose Betriebsbegehungen während der Präqualifizierung sollen wegfallen. Neu ist eine Beratungspflicht bei Produkten mit Aufzahlung. Außerdem soll die Beitragssatzstabilität bei Verhandlungen ausdrücklich zählen.","b":"Der Rahmenvertrag kann viel Papier sparen. Die Beitragssatzstabilität gibt den Kassen dagegen ein Argument gegen höhere Preise. Wer Einfluss nehmen will, sollte vor dem 29. Januar über Innung oder Verband gehen.","q":[["AOK, Gesetzeschronik HiB","https://www.aok.de/pp/gesetz/hib/"],["apotheke adhoc","https://www.apotheke-adhoc.de/nachrichten/detail/politik/linnemann-buerokratierueckbau-ist-daueraufgabe/print.html"]]},
-{"d":"2026-11-20","e":"Bund","t":"Krankenkassen dürfen Hilfsmittel bald wieder ausschreiben","x":"Der Bundesrat hat die Notfallreform passieren lassen. Darin steckt die Rückkehr der 2019 abgeschafften Ausschreibungen. Individuell angefertigte Hilfsmittel gelten dafür in der Regel als ungeeignet. Außerdem soll beim Abschlag von 3 Prozent künftig der Rechnungseingang bei der Kasse zählen. Im Dokumentationssystem des Bundestags ist am 17. Dezember noch keine Verkündung vermerkt. Das Gesetz gilt grundsätzlich ab dem Tag danach.","b":"Die Werkstatt mit Prothesen und Orthesen nach Maß ist weitgehend geschützt. Standardprodukte wie Gehhilfen trifft es eher. Versorgungen aus 2026 möglichst noch im Dezember abrechnen. Nach der Verkündung kann eine Rechnung, die erst im Januar eingeht, 3 Prozent kosten.","q":[["Stand im DIP","https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"],["Pharmazeutische Zeitung zu den Regeln","https://www.pharmazeutische-zeitung.de/hilfsmittelvertraege-und-cannabis-168936/seite/2/"],["altenheim.net","https://www.altenheim.net/bundesrat-billigt-notfallreform-hilfsmittel-ausschreibungen-kehren-zurueck/"],["Pharmacare, Stand 13.12.2026","https://www.pharmacare.de/ratgeber/hilfsmittel-pflege-2027/"]]},
-{"d":"2026-11-18","e":"Kassen","t":"AOK Sachsen-Anhalt verhandelt Pauschalen für Rehatechnik","x":"Es geht um Rollatoren, Rollstühle, Pflegebetten und Lifter (Produktgruppen 04, 10, 11, 18, 19 und 50). Die Verträge sollen spätestens am 1. April 2027 starten, ein Beitritt ist jederzeit möglich.","b":"Interessant für Betriebe nahe der Landesgrenze. Pauschalen rechnen sich nur mit gutem Wiedereinsatz und eigener Logistik.","q":[["Bekanntmachung TED 801825-2026","https://ausschreibungen-deutschland.de/2573905_Deutschland__Verschiedene_medizinische_Geraete_und_Produkte__Versorgung_mit_Hilfsmitteln_2026_Magdeburg"]]},
-{"d":"2026-11-09","e":"Kassen","t":"Orthopädietechniker kritisieren die geplante Berechnung der Festbeträge","x":"Der GKV-Spitzenverband hat Mitte Oktober einen Entwurf vorgelegt, wie er Festbeträge künftig berechnen will. Der Bundesinnungsverband hält ihn für fehlerhaft: Handwerkliche Kalkulation werde übergangen, der Aufwand unterschätzt, Betriebsdaten seien nicht ausreichend geschützt.","b":"Für die Werkstatt der wichtigste offene Punkt. Hier entscheidet sich, ob Anpassung und Beratung im Preis stecken. Eigene Stundensätze und Gemeinkosten jetzt sauber dokumentieren.","q":[["Handwerksblatt","https://www.handwerksblatt.de/handwerkspolitik/orthopaedietechniker-kritisieren-geplante-festbetragskalkulation-des-gkv-spitzenverbands"],["Verlag Orthopädie-Technik","https://360-ot.de/biv-ot-kritisiert-grundlegende-fehler-bei-der-festbetragskalkulation/"]]},
-{"d":"2026-11-05","e":"Kassen","t":"KKH gibt ihr Hilfsmittellager an einen einzigen Anbieter","x":"Sanitätshaus müller betten hat alle 8 Lose für Einrichtung und Betrieb des Zentrallagers gewonnen. Entschieden hat allein der Preis. Laufzeit ist der 1. Januar 2027 bis 31. Dezember 2028, mit Option auf weitere 24 Monate.","b":"Kassen bündeln Lager und Wiedereinsatz. Das verschiebt Geschäft vom Fachhandel vor Ort zu wenigen großen Anbietern.","q":[["Bekanntmachung TED 768178-2026","https://ausschreibungen-deutschland.de/2567947_Deutschland__Lagerung_und_Lagerhaltung__Einrichtung_und_Betrieb_eines_Zentrallagers_fuer_2026_Hannover"]]},
-{"d":"2026-11-03","e":"Sachsen","t":"Sachsen will Berichts- und Nachweispflichten im Landesrecht streichen","x":"Die Staatsregierung hat das erste Gesetz zur Bürokratieentlastung in den Landtag gebracht. Ab September 2027 sollen Pflichten im Landesrecht entfallen, wenn sie nicht ausdrücklich begründet sind. Anträge gelten dann grundsätzlich nach drei Monaten als genehmigt. Ab Juli 2027 soll im Landesrecht meist eine E-Mail statt der Unterschrift reichen. Bei öffentlichen Aufträgen unterhalb der EU-Schwelle könnten Bieter Verstöße per E-Mail beanstanden.","b":"Hilft bei Anträgen an sächsische Behörden. Pflichten aus SGB V und MDR bleiben, denn das ist Bundes- und EU-Recht.","q":[["Medienservice Sachsen","https://www.medienservice.sachsen.de/medien/news/1100904"],["Landtag, Drs. 8/8873","https://edas.landtag.sachsen.de/viewer.aspx?dok_nr=8873&dok_art=Drs&leg_per=8"],["cosinex zum Vergaberecht","https://blog.cosinex.de/2026/11/12/sachsen-buerokratieentlastungsgesetz-beanstandung-textform/"]]},
-{"d":"2026-07-29","e":"Bund","t":"Verkündet: 3 Prozent Abschlag und höhere Zuzahlung ab 2027","x":"Das Beitragssatzstabilisierungsgesetz steht seit dem 29. Juli im Bundesgesetzblatt. 2027 und 2028 kürzen die Kassen die vereinbarten Hilfsmittelpreise um 3 Prozent. Die Zuzahlung beträgt ab Januar mindestens 7,50 und höchstens 15 Euro je Hilfsmittel, bisher 5 und 10 Euro.","b":"Kassensystem, Kundeninfo und Kalkulation bis zum Jahreswechsel umstellen. Den Abschlag in der Planung für beide Jahre ansetzen.","q":[["Pharmacare, Überblick mit Fundstellen","https://www.pharmacare.de/ratgeber/hilfsmittel-pflege-2027/"]]},
-{"d":"2026-07-01","e":"Sachsen","t":"Meisterbonus steigt auf 3.000 Euro","x":"Der Freistaat zahlt den höheren Bonus rückwirkend für Abschlüsse ab dem 1. Januar 2026, vorher waren es 2.000 Euro. Voraussetzung ist in der Regel eine Prüfung in Sachsen und ein Wohnsitz oder Arbeitsort im Land. Der Antrag muss spätestens ein Jahr nach dem Prüfungsergebnis gestellt sein.","b":"Wer 2026 Beschäftigte zum Meister gebracht hat, sollte sie auf die Jahresfrist hinweisen.","q":[["Handwerkskammer Dresden","https://www.hwk-dresden.de/ausbildung/foerderung/meisterbonus.html"]]},
-{"d":"2026-06-18","e":"Bund","t":"Bundessozialgericht: Kasse muss keine Skiprothese zahlen","x":"Wer bereits eine Alltagsprothese hat, bekommt keine zusätzliche Prothese allein für den Skisport in der Freizeit. Das Gericht wies die Revision des Klägers zurück (B 3 KR 3/25 R).","b":"Bei Sportprothesen früh klären, wer zahlt, und den Nutzen im Alltag im Kostenvoranschlag belegen.","q":[["rentenbescheid24.de","https://rentenbescheid24.de/bsg-urteil-hilfsmittelversorgung-wann-prothesen-und-rollstuehle-von-der-krankenkasse-zu-zahlen-sind/"],["Versicherungsjournal","https://versicherungsjournal.de/versicherungen-und-finanzen/muss-die-krankenkasse-eine-11-000-euro-teure-skiprothese-zahlen-156107.php"]]},
-{"d":"2026-06-16","e":"Sachsen","t":"Gesundheitswirtschaft in Sachsen erreicht 17,4 Milliarden Euro","x":"Das zeigt eine Studie für das Wirtschaftsministerium mit Zahlen für 2023. Die Branche steht für 12,2 Prozent der sächsischen Wirtschaftsleistung und rund 334.000 Erwerbstätige. Die Medizintechnik ist breit über Städte und Landkreise verteilt.","b":"Nützliche Zahlen für Gespräche mit Banken, Kommunen und Förderstellen.","q":[["Medienservice Sachsen","https://www.medienservice.sachsen.de/medien/news/1098020"]]}
+{"d":"2026-11-20","e":"Bund","s":"Beschlossen","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Ab Januar 3 Prozent weniger je Hilfsmittel und höhere Zuzahlung","x":"Das Beitragssatzstabilisierungsgesetz kürzt die Preise der gesetzlichen Kassen 2027 und 2028 um 3 Prozent. Die Zuzahlung steigt von 5 bis 10 auf 7,50 bis 15 Euro. Die Notfallreform verschiebt zusätzlich den Stichtag: Künftig zählt, wann die Rechnung bei der Kasse eingeht. Sie ist beschlossen, aber noch nicht verkündet.","b":"Dezember nutzen und alles aus 2026 vollständig abrechnen. Kassensoftware auf Abschlag, Ausgleich und Zuzahlung testen.","r":"400.000 Euro verspätete Rechnungen kosten 12.000 Euro.","q":[["Bundesgesetzblatt 2026 I Nr. 228","https://www.recht.bund.de/bgbl/1/2026/228/VO.html"],["§ 127 SGB V","https://www.gesetze-im-internet.de/sgb_5/__127.html"],["AOK zu den Ausnahmen","https://www.aok.de/gp/hilfsmittel/3-prozent-abschlag-was-hilfsmittelanbieter-ab-2027-beachten-muessen"],["Stand der Notfallreform","https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
+{"d":"2026-11-09","e":"Kassen","s":"Beschlossen","a":["Laden","Werkstatt"],"t":"Neue Regeln für Festbeträge sind bis 1. Januar fällig","x":"Der GKV-Spitzenverband muss bis zum 1. Januar 2027 eine Verfahrensordnung beschließen. Danach muss das Gesundheitsministerium zustimmen. Der Festbetrag soll höchstens am oberen Rand des unteren Preisdrittels liegen. Fehlen Daten der Betriebe, darf der Verband schätzen. Er rechnete im Juni ab 2029 mit rund 500 Millionen Euro weniger Ausgaben.","f":"Der Bundesinnungsverband für Orthopädie-Technik verlangt, dass Handwerksarbeit und Betriebsdaten besser berücksichtigt werden.","b":"Eigene Arbeitszeiten, Stundensätze und Gemeinkosten je Produktgruppe dokumentieren. Wer keine Zahlen liefert, wird geschätzt.","q":[["§ 36 SGB V","https://www.gesetze-im-internet.de/sgb_5/__36.html"],["Stellungnahme GKV-Spitzenverband","https://www.bundestag.de/resource/blob/1187654/21-14-0092-2-GKV-SV-GKV-nicht-barriefrei.pdf"],["Handwerksblatt zur Kritik","https://www.handwerksblatt.de/handwerkspolitik/orthopaedietechniker-kritisieren-geplante-festbetragskalkulation-des-gkv-spitzenverbands"]]},
+{"d":"2026-12-16","e":"Bund","s":"Beschlossen","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Mindestlohn steigt um 5 Prozent, Vertragspreise um höchstens 3,42","x":"Ab 1. Januar gelten 14,60 statt 13,90 Euro. Für Preisrunden 2027 nennen Vertragsnachrichten eine Obergrenze von 3,42 Prozent. Bei der IKK Brandenburg und Berlin wurde eine schon vereinbarte Stufe von 4 Prozent darauf gekürzt.","b":"Lohntabelle und Kalkulation neu rechnen, auch die Stufen knapp über dem Mindestlohn. Vereinbarte Preisstufen für 2027 einzeln prüfen.","r":"Aus 100 Euro Vertragspreis werden 103,42 und nach dem Abschlag 100,32 Euro.","q":[["Bundesregierung zum Mindestlohn","https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010"],["Veränderungsrate 2027","https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/Veraenderungsrate_2027.pdf"],["ORTHEGROH, Dezember","https://vertrag.orthegroh.de/news/monat/2026/12"]]},
+{"d":"2026-12-11","e":"Bund","s":"Geplant","a":["Homecare","Laden"],"t":"Pflegebox soll ab 25 Jahren keine Kassenleistung mehr sein","x":"Der Bundestag hat das Pflegeneuordnungsgesetz mit 305 zu 269 Stimmen beschlossen. Zum Verbrauch bestimmte Pflegehilfsmittel, bisher bis 42 Euro im Monat, zahlt die Pflegekasse dann nur noch bis zum 25. Geburtstag. Der Bundesrat berät am 18. Dezember. Er kann den Vermittlungsausschuss anrufen. Start soll der 1. Januar 2027 sein.","b":"Bestandskunden anrufen und einen Preis für Selbstzahler festlegen. Lieferungen im Dezember sauber abrechnen.","r":"100 Boxen zu 42 Euro sind 50.400 Euro Umsatz im Jahr.","q":[["Bundestag","https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-pflegeneuordnung-1243524"],["Drs. 21/9687","https://dserver.bundestag.de/btd/21/096/2109687.pdf"],["Stand im DIP","https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168"]]},
+{"d":"2026-11-20","e":"Bund","s":"Beschlossen","a":["Laden","Reha","Homecare"],"t":"Kassen dürfen Hilfsmittel wieder ausschreiben","x":"Das steht in der Notfallreform. Individuell angefertigte Hilfsmittel gelten in der Regel als ungeeignet. Die Kasse muss begründen, warum eine Ausschreibung passt, auch mit Blick auf kleine Betriebe und kurze Wege. Der Preis darf nicht allein entscheiden. Wer nicht gewinnt, kann dem Vertrag später nicht beitreten.","b":"Standardware trifft es eher als die Werkstatt. Früh klären, ob eine Bietergemeinschaft mit Nachbarbetrieben möglich ist.","q":[["Drs. 21/8629","https://dserver.bundestag.de/btd/21/086/2108629.pdf"],["Stand im DIP","https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
+{"d":"2026-11-30","e":"Bund","s":"Beschlossen","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Anschluss an die Telematikinfrastruktur wird am 1. Oktober 2027 Pflicht","x":"Das gilt für alle Hilfsmittelbetriebe. Die elektronische Verordnung für Hilfsmittel ist nach geltendem Recht ab 1. Juli 2027 vorgesehen. Ein Gesetzentwurf im Bundestag würde sie auf Juli 2030 verschieben, die Frist für den Anschluss aber nicht.","b":"Softwarehaus nach Termin, Preis je Filiale und Institutionskarte fragen. Nicht auf die Verschiebung der Verordnung warten.","q":[["§ 360 SGB V","https://www.gesetze-im-internet.de/sgb_5/__360.html"],["Gesetzentwurf, Drs. 21/8279","https://dserver.bundestag.de/btd/21/082/2108279.pdf"],["ORTHEGROH, November","https://vertrag.orthegroh.de/news/monat/2026/11"]]},
+{"d":"2026-12-02","e":"Bund","s":"Geplant","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Hilfsmittelgesetz HiB: weniger Begehungen, aber mehr Kontrolle","x":"Entlastung: Ein bundesweiter Rahmenvertrag soll Formulare, Genehmigungsgrenzen und den Umgang mit Formfehlern regeln. Betriebsbegehungen während der Präqualifizierung soll es nur noch aus besonderem Anlass geben. Belastung: Die Beratung soll schriftlich dokumentiert und unterschrieben werden. Jedes Jahr wird ein Bereich festgelegt, den alle Kassen prüfen müssen. Laut AOK zählt auch die Beitragssatzstabilität bei Verhandlungen.","f":"Die Ersatzkassen begrüßten im November den Rahmenvertrag, lehnten aber neue Qualitätsberichte und die Pflicht zur Heilung von Formfehlern ab.","b":"Noch nichts umstellen. Aber zwei bis drei Beispiele für unnötige Absetzungen sammeln und der Innung vor dem 29. Januar geben.","q":[["Kabinettsentwurf","https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/H/HiB_Kabinett.pdf"],["AOK, Gesetzeschronik","https://www.aok.de/pp/gesetz/hib/"],["Verband der Ersatzkassen","https://www.vdek.com/politik/stellungnahmen/wahlperiode_21/hib-hilfsmittelversorgung-buerokratierueckbau-refe.html"]]},
+{"d":"2026-12-16","e":"EU","s":"Geplant","a":["Werkstatt"],"t":"EU-Parlament stimmt für einfachere Regeln bei Medizinprodukten","x":"492 Abgeordnete stimmten für die Reform der Medizinprodukteverordnung (MDR). Für Prothesen und Orthesen nach Maß geht es um zwei Punkte: Die Kommission will den regelmäßigen Sicherheitsbericht streichen. Und es wird gestritten, was noch als Sonderanfertigung gilt, wenn ein Teil gedruckt oder aus einem Standardverfahren entsteht.","f":"Die Niederlande wollen die Definition enger fassen. Das steht in einem Arbeitspapier des Rates.","b":"Dokumentation unverändert weiterführen. Wer druckt oder digital fertigt, sollte die Definition im Auge behalten.","q":[["Pharmazeutische Zeitung","https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/"],["Verfahrensakte 2025/0404","https://oeil.secure.europarl.europa.eu/oeil/de/procedure-file?reference=2025/0404(COD)"],["Ratsdokument WK 8221/2026",""]]}
 ]</script>
 
 <script>
@@ -186,43 +295,132 @@ const long=s=>{const a=day(s);return a.getDate()+'. '+M[a.getMonth()]+' '+a.getF
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const left=s=>Math.round((day(s)-today)/864e5);
 const when=n=>n<0?'vorbei':n===0?'heute':n===1?'morgen':'in '+n+' Tagen';
+const de=(n,k=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k});
+const O='https://vertrag.orthegroh.de/news/monat/2026/';
+
+/* FRISTEN: Datum, Anzeige, Text, Quelle, 1 = darf oben auf der Seite stehen */
 const D=[
  ['2026-12-18','18. Dezember','Bundesrat berät das Pflegeneuordnungsgesetz (Pflegebox)','https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168',1],
- ['2026-12-31','31. Dezember','Rechnungen für Versorgungen aus 2026 möglichst noch einreichen','https://www.pharmacare.de/ratgeber/hilfsmittel-pflege-2027/',1],
- ['2027-01-01','1. Januar 2027','3 Prozent Abschlag und höhere Zuzahlung starten','https://www.pharmacare.de/ratgeber/hilfsmittel-pflege-2027/',1],
- ['2027-01-01','1. Januar 2027','Neuer Krankenhausplan Sachsen gilt','https://www.medienservice.sachsen.de/medien/news/1101902',0],
+ ['2026-12-22','22. Dezember','Landtag soll über den Haushalt 2027 und 2028 abstimmen','https://www.landtag.sachsen.de/download/publikationen/Sitzungskalender_2026_A1_Web.pdf',0],
+ ['2026-12-31','31. Dezember','Rechnungen aus 2026 vollständig einreichen','https://dserver.bundestag.de/btd/21/086/2108629.pdf',1],
+ ['2027-01-01','1. Januar 2027','3 Prozent Abschlag, höhere Zuzahlung, Mindestlohn 14,60 Euro','https://www.recht.bund.de/bgbl/1/2026/228/VO.html',1],
+ ['2027-01-01','1. Januar 2027','Verfahrensordnung für Festbeträge muss beschlossen sein','https://www.gesetze-im-internet.de/sgb_5/__36.html',0],
  ['2027-01-13','13. Januar 2027','EU beginnt die Verhandlungen zur MDR-Reform','https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/',1],
  ['2027-01-29','29. Januar 2027','Bundesrat berät das Hilfsmittelgesetz HiB zum ersten Mal','https://www.aok.de/pp/gesetz/hib/',1],
- ['2027-04-01','1. April 2027','AOK Sachsen-Anhalt: spätester Start der neuen Verträge für Rehatechnik','https://ausschreibungen-deutschland.de/2573905_Deutschland__Verschiedene_medizinische_Geraete_und_Produkte__Versorgung_mit_Hilfsmitteln_2026_Magdeburg',1],
+ ['2027-02-01','1. Februar 2027','IKK classic: zweite Preisstufe im Vertrag Orthopädietechnik',O+'2',1],
+ ['2027-04-01','1. April 2027','AOK Sachsen-Anhalt: spätester Start der neuen Verträge für Rehatechnik','https://ted.europa.eu/de/notice/-/detail/801825-2026',1],
  ['2027-04-30','April 2027','HiB soll in Kraft treten','https://www.aok.de/pp/gesetz/hib/',1],
- ['2027-07-01','1. Juli 2027','Sachsen: E-Mail statt Unterschrift im Landesrecht geplant','https://www.medienservice.sachsen.de/medien/news/1100904',1],
- ['2027-09-01','1. September 2027','Sachsen: Wegfall von Nachweispflichten und Genehmigung nach drei Monaten geplant','https://www.medienservice.sachsen.de/medien/news/1100904',1]];
+ ['2027-06-30','30. Juni 2027','GWQ-Vertrag für Bandagen, Orthesen und Beinprothesen endet','https://www.presseportal.de/pm/108324/6208720',1],
+ ['2027-07-01','1. Juli 2027','Elektronische Verordnung für Hilfsmittel nach geltendem Recht','https://www.gesetze-im-internet.de/sgb_5/__360.html',1],
+ ['2027-10-01','1. Oktober 2027','Anschluss an die Telematikinfrastruktur wird Pflicht','https://www.gesetze-im-internet.de/sgb_5/__360.html',1]];
 $('next').innerHTML=D.filter(r=>r[4]&&left(r[0])>=0).slice(0,3).map(r=>`<li><b>${r[1]}<small>${when(left(r[0]))}</small></b><span>${esc(r[2])}</span></li>`).join('');
 $('dates').innerHTML=D.map(r=>`<li class="${left(r[0])<0?'past':''}"><b>${r[1]}</b><span><a href="${esc(r[3])}">${esc(r[2])}</a></span></li>`).join('');
+
+/* VERFAHREN: Ebene, Name, Kern, Schritte (d erledigt, c nächster), Einfluss */
 const P=[
- ['EU','MDR-Reform','Einfachere Regeln für Hersteller von Medizinprodukten.',[['Vorschlag','Dez. 2025','d'],['Rat','8.12.2026','d'],['Parlament','16.12.2026','d'],['Verhandlungen','ab 13.1.2027','c'],['Einigung','bis Sommer 2027','']]],
- ['Bund','Notfallreform','Ausschreibungen für Hilfsmittel und neuer Stichtag beim Abschlag.',[['Bundestag','15.10.2026','d'],['Bundesrat','20.11.2026','d'],['Verkündung','offen','c'],['In Kraft','am Tag danach','']]],
- ['Bund','Pflegeneuordnungsgesetz','Pflegebox nur noch bis zum 25. Geburtstag.',[['Entwurf','9.10.2026','d'],['Bundestag','11.12.2026','d'],['Bundesrat','18.12.2026','c'],['Geplant in Kraft','1.1.2027','']]],
- ['Bund','Hilfsmittelgesetz HiB','Rahmenvertrag und weniger Begehungen.',[['Entwurf','3.11.2026','d'],['Kabinett','2.12.2026','d'],['Bundesrat','29.1.2027','c'],['Bundestag','offen',''],['Geplant in Kraft','April 2027','']]],
- ['Sachsen','Bürokratieentlastung','Weniger Nachweise, schnellere Genehmigungen im Landesrecht.',[['Kabinett','3.11.2026','d'],['Im Landtag','seit 4.11.2026','c'],['Beschluss','offen',''],['Geplant in Kraft','in Stufen 2027','']]]];
-$('proc').innerHTML=P.map(p=>`<article><div><h3><span>${p[0]}</span>${esc(p[1])}</h3><p>${esc(p[2])}</p></div><ol>${p[3].map(s=>`<li class="${s[2]}">${esc(s[0])}<small>${esc(s[1])}</small></li>`).join('')}</ol></article>`).join('');
-const N=JSON.parse($('news').textContent).sort((a,b)=>a.d<b.d?1:-1);
-$('list').innerHTML=N.map(n=>`<article data-e="${n.e}"><div class="m"><b>${n.e}</b>${long(n.d)}</div><div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p><p class="q">Quelle: ${n.q.map(q=>`<a href="${esc(q[1])}">${esc(q[0])}</a>`).join(', ')}</p></div><aside><b>Für den Betrieb</b>${esc(n.b)}</aside></article>`).join('');
+ ['Bund','Hilfsmittelgesetz HiB','Rahmenvertrag, weniger Begehungen, neue Prüfungen.',[['Entwurf','3.11.2026','d'],['Kabinett','2.12.2026','d'],['Bundesrat','29.1.2027','c'],['Bundestag','offen',''],['Geplant in Kraft','April 2027','']],'<b>Bestes Zeitfenster: jetzt bis 29. Januar.</b> Über die Landesinnung an das Sozialministerium in Dresden, denn Sachsen stimmt im Bundesrat mit ab. Danach über Abgeordnete im Gesundheitsausschuss des Bundestags.'],
+ ['Kassen','Neue Festbeträge','Der GKV-Spitzenverband legt fest, wie gerechnet wird.',[['Gesetz','29.7.2026','d'],['Entwurf','Mitte Okt. 2026','d'],['Beschluss','bis 1.1.2027','c'],['Genehmigung','offen',''],['Erste Überprüfung','binnen 3 Jahren','']],'<b>Fenster fast zu.</b> Letzter Hebel ist die Genehmigung durch das Bundesgesundheitsministerium. Weg: Bundesinnungsverband für Orthopädie-Technik, am besten mit eigenen Zahlen.'],
+ ['EU','MDR-Reform','Einfachere Regeln für Hersteller von Medizinprodukten.',[['Vorschlag','Dez. 2025','d'],['Rat','8.12.2026','d'],['Parlament','16.12.2026','d'],['Verhandlungen','ab 13.1.2027','c'],['Einigung','bis Sommer 2027','']],'<b>Offen bis Sommer 2027.</b> Kurzer Weg aus Sachsen: Der Berichterstatter des Parlaments, Oliver Schenk (CDU), wurde über die sächsische CDU gewählt. <a href="https://www.europarl.europa.eu/meps/de/256979">Abgeordnetenseite</a>'],
+ ['Bund','Digitalgesetz','Würde die elektronische Verordnung auf 2030 verschieben.',[['Bundesrat','25.9.2026','d'],['1. Lesung','8.10.2026','d'],['Ausschuss','läuft','c'],['Beschluss','offen','']],'<b>Offen.</b> Ansprechpartner sind die Mitglieder im Gesundheitsausschuss des Bundestags und die Fachverbände.'],
+ ['Bund','Notfallreform','Ausschreibungen und neuer Stichtag beim Abschlag.',[['Bundestag','15.10.2026','d'],['Bundesrat','20.11.2026','d'],['Verkündung','offen','c'],['In Kraft','am Tag danach','']],'<b>Politisch entschieden.</b> Jetzt zählt, wie die Kassen die Regeln anwenden. Verbände können bei den gemeinsamen Empfehlungen zu Ausschreibungen mitreden.'],
+ ['Bund','Pflegeneuordnungsgesetz','Pflegebox nur noch bis zum 25. Geburtstag.',[['Entwurf','9.10.2026','d'],['Bundestag','11.12.2026','d'],['Bundesrat','18.12.2026','c'],['Geplant in Kraft','1.1.2027','']],'<b>Fenster schließt am 18. Dezember.</b> Nur der Vermittlungsausschuss könnte den Text noch ändern.']];
+$('proc').innerHTML=P.map(p=>`<article><div><h3><span>${p[0]}</span>${esc(p[1])}</h3><p>${esc(p[2])}</p></div><div><ol>${p[3].map(s=>`<li class="${s[2]}">${esc(s[0])}<small>${esc(s[1])}</small></li>`).join('')}</ol><p class="ein">${p[4]}</p></div></article>`).join('');
+
+/* MELDUNGEN */
+const N=JSON.parse($('news').textContent);
+$('list').innerHTML=N.map(n=>`<article data-a="${n.a.join(' ')}"><div class="m"><b>${n.a.length===4?'Alle Bereiche':n.a.join(', ')}</b><span class="tag ${n.s.toLowerCase()}">${n.s}</span><span>${n.e}, ${long(n.d)}</span></div><div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>${n.f?`<p><b>Gefordert:</b> ${esc(n.f)}</p>`:''}<p class="q">Quelle: ${n.q.map(q=>q[1]?`<a href="${esc(q[1])}">${esc(q[0])}</a>`:esc(q[0])).join(', ')}</p></div><aside><p><b>Für den Betrieb</b>${esc(n.b)}</p>${n.r?`<p><b>Rechenbeispiel</b>${esc(n.r)}</p>`:''}</aside></article>`).join('');
 let f='';
-const run=()=>{const s=$('suche').value.trim().toLowerCase();let c=0;for(const a of $('list').children){const ok=(!f||a.dataset.e===f)&&(!s||a.textContent.toLowerCase().includes(s));a.hidden=!ok;c+=ok}
- $('cnt').textContent=c===0?'Keine Meldung gefunden. Anderes Stichwort oder „Alle“ wählen.':c===1?'1 Meldung':c+' Meldungen, neueste zuerst'};
+const run=()=>{const s=$('suche').value.trim().toLowerCase();let c=0;for(const a of $('list').children){const ok=(!f||a.dataset.a.includes(f))&&(!s||a.textContent.toLowerCase().includes(s));a.hidden=!ok;c+=ok}
+ $('cnt').textContent=c===0?'Keine Meldung gefunden. Anderes Stichwort oder „Alle“ wählen.':c===1?'1 Meldung':c+' Meldungen'};
 for(const b of document.querySelectorAll('.ctl button'))b.addEventListener('click',()=>{f=b.dataset.f;for(const o of document.querySelectorAll('.ctl button'))o.setAttribute('aria-pressed',o===b);run()});
 $('suche').addEventListener('input',run);run();
+
+/* KASSENVERTRÄGE */
+const V=[
+ ['Barmer und TK','1. November 2026','Höhere Preise und neue Anlagen. Folgeversorgungen bei Bandagen und Orthesen brauchen das Kennzeichen 10.','Kennzeichen in der Software prüfen, sonst drohen Absetzungen.',O+'10'],
+ ['AOK PLUS','1. November 2026','Sitzschalen (26A) plus 5,17 Prozent. Neuer Beitritt nicht nötig.','Neue Preise einspielen und laufende Kostenvoranschläge prüfen.',O+'10'],
+ ['Mobil Krankenkasse','1. Januar 2027','Plus 3,42 Prozent für Orthopädietechnik und Reha.','Nach dem Abschlag bleiben 0,3 Prozent.',O+'12'],
+ ['IKK classic','1. Februar 2027','Stundensatz für Einlagen, individuelle Orthesen und Beinprothesen laut Vertrag von 78 auf 87 Euro.','Offen ist, ob die Obergrenze von 3,42 Prozent die Stufe kappt. Nach dem Abschlag wären es 84,39 Euro, gekappt nur 78,25 Euro. Beim Verband nachfragen.',O+'2'],
+ ['AOK Sachsen-Anhalt','spätestens 1. April 2027','Neue Pauschalen für Rollatoren, Rollstühle, Pflegebetten und Lifter. Beitritt jederzeit möglich.','Nur interessant nahe der Landesgrenze und mit eigenem Wiedereinsatz.','https://ted.europa.eu/de/notice/-/detail/801825-2026'],
+ ['Kassen der GWQ','endet 30. Juni 2027','Vertrag für Bandagen, Orthesen, Beinprothesen und Brustprothesen läuft aus.','Nachfolge früh beim Bundesinnungsverband erfragen.','https://www.presseportal.de/pm/108324/6208720']];
+$('vt').innerHTML=V.map(r=>`<tr><td><a href="${r[4]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* RECHNER */
+const eur=n=>de(Math.round(n))+' Euro';
+const calc=()=>{const u=+$('c1').value*1e6,a=+$('c2').value/100,z=+$('c3').value*1e3,k=u*(1-a)*.03;
+ $('o1').textContent=de(+$('c1').value,1)+' Mio. Euro';$('o2').textContent=de(+$('c2').value)+' Prozent';$('o3').textContent=eur(z);
+ $('r1').textContent=eur(k);$('r2').textContent=eur(k*2);$('r3').textContent=de(Math.round(k/78))+' Stunden';$('r4').textContent=eur(z*.03)};
+for(const i of ['c1','c2','c3'])$(i).addEventListener('input',calc);calc();
+
+/* BILDER */
+const tip=$('tip');
+const bind=(el,t)=>{const show=(x,y)=>{tip.textContent=t;tip.style.opacity=1;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+14))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'};
+ el.addEventListener('pointermove',e=>show(e.clientX,e.clientY));el.addEventListener('pointerleave',()=>tip.style.opacity=0);
+ el.addEventListener('focus',()=>{const b=el.getBoundingClientRect();show(b.left+b.width/2,b.top+30)});el.addEventListener('blur',()=>tip.style.opacity=0)};
+const svg=(box,h,fn)=>{const w=box.clientWidth,o=[],hits=[];fn(w,o,(x,y,ww,hh,t)=>{hits.push(t);o.push(`<rect class="hit" tabindex="0" role="img" aria-label="${esc(t.replace(/\n/g,', '))}" x="${x}" y="${y}" width="${ww}" height="${hh}"/>`)});
+ box.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${o.join('')}</svg>`;box.querySelectorAll('.hit').forEach((e,i)=>bind(e,hits[i]))};
+const col=(x,y,w,h,c)=>h<=0?'':`<path d="M${x} ${y+h}V${y+Math.min(4,h)}Q${x} ${y} ${x+Math.min(4,w/2)} ${y}H${x+w-4}Q${x+w} ${y} ${x+w} ${y+Math.min(4,h)}V${y+h}Z" fill="${c}"/>`;
+const table=(id,head,rows)=>$(id).innerHTML=`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+const G=[[2021,2.53],[2022,2.29],[2023,3.45],[2024,4.22],[2025,4.41],[2026,5.17],[2027,3.42]],REST=.32;
+const g1=()=>svg($('g1'),330,(w,o,hit)=>{const b=290,t=26,k=(b-t)/5.6,s=w/G.length,bw=Math.min(56,s*.62);
+ o.push(`<line x1="0" x2="${w}" y1="${b}" y2="${b}" stroke="#17191e"/>`);
+ G.forEach(([j,v],i)=>{const x=i*s+(s-bw)/2,y=b-v*k,c=x+bw/2;
+  if(j===2027){o.push(col(x,y,bw,(v-REST)*k-2,'#f4d6bf'),`<rect x="${x}" y="${b-REST*k}" width="${bw}" height="${REST*k}" fill="#17191e"/>`);
+   o.push(`<text class="v" x="${c}" y="${y-8}" text-anchor="middle">${de(v,2)}</text><text class="v" x="${w>560?x-8:w}" y="${w>560?b-5:b+40}" text-anchor="end">bleibt 0,3</text>`)}
+  else o.push(col(x,y,bw,v*k,'#17191e'),`<text class="v" x="${c}" y="${y-8}" text-anchor="middle">${de(v,2)}</text>`);
+  o.push(`<text x="${c}" y="${b+22}" text-anchor="middle">${w<420?"'"+String(j).slice(2):j}</text>`);
+  hit(i*s,0,s,b,j===2027?'2027\nObergrenze 3,42 Prozent\nNach Abschlag 0,3 Prozent\nMindestlohn plus 5,0 Prozent':j+'\nVeränderungsrate '+de(v,2)+' Prozent')})});
+table('t1',['Jahr','Veränderungsrate','Nach Abschlag'],G.map(r=>[r[0],de(r[1],2)+' %',r[0]===2027?'0,32 %':'kein Abschlag']));
+
+const J=[2024,2030,2035,2040,2045],B=[['75 bis 84 Jahre',[364049,390630,425430,438080,424060],'#c9321c',3],['85 und älter',[187786,205400,191180,215950,229590],'#2f6f9f',3],['Alle Einwohner',[4042422,3902830,3792230,3692300,3591260],'#8b857d',2],['65 bis 74 Jahre',[545932,555170,535220,457490,436350],'#8b857d',2]];
+const g2=()=>svg($('g2'),360,(w,o,hit)=>{const L=34,R=w<460?108:128,T=14,Bt=320,X=j=>L+(j-2024)/21*(w-L-R),Y=v=>Bt-(v-75)/52*(Bt-T);
+ for(const v of [80,90,100,110,120])o.push(`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===100?'#17191e':'#e3dfd9'}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`);
+ J.forEach(j=>o.push(`<text x="${X(j)}" y="${Bt+24}" text-anchor="middle">${j}</text>`));
+ B.slice().reverse().forEach(([n,a,c,sw])=>{const p=a.map((v,i)=>[X(J[i]),Y(v/a[0]*100)]),e=p[4];
+  o.push(`<polyline points="${p.map(q=>q.join()).join(' ')}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`);
+  o.push(`<text class="v" x="${e[0]+12}" y="${e[1]}">${de(a[4]/a[0]*100)}</text><text x="${e[0]+12}" y="${e[1]+16}">${n}</text>`)});
+ J.forEach((j,i)=>{const a=i?(X(J[i-1])+X(j))/2:L-6,z=i<4?(X(j)+X(J[i+1]))/2:X(j)+8;hit(a,T,z-a,Bt-T,j+' (2024 = 100)\n'+B.map(r=>r[0]+': '+de(r[1][i]/r[1][0]*100,1)).join('\n'))})});
+table('t2',['Jahr',...B.map(r=>r[0])],J.map((j,i)=>[j,...B.map(r=>de(r[1][i]))]));
+
+$('g3').innerHTML=Array.from({length:100},(_,i)=>`<i${i<16?' class="on"':''}></i>`).join('');
+
+const PG=[['Orthesen und Schienen',1111.9,'3,66 Mio.','304 Euro'],['Rollstühle und Fahrzeuge',942.7,'976.000','966 Euro'],['Kompression',847.7,'3,29 Mio.','258 Euro'],['Einlagen',582,'4,76 Mio.','122 Euro'],['Schuhe',404.9,'643.000','630 Euro'],['Beinprothesen',403.8,'45.064','8.961 Euro',1],['Bandagen',186.5,'2,24 Mio.','83 Euro'],['Gehhilfen',133.2,'1,69 Mio.','79 Euro'],['Armprothesen',44.4,'2.452','18.117 Euro',1]];
+$('pg').innerHTML='<div class="r hd"><span>Produktgruppe</span><span>Ausgaben in Mio. Euro</span><span class="n">Fälle</span><span class="n">je Fall</span></div>'+PG.map(r=>`<div class="r${r[4]?' p':''}"><span>${r[0]}</span><span class="b"><i style="width:${r[1]/1111.9*78}%"></i>${de(r[1])}</span><span class="n">${r[2]} <span class="mo">Fälle</span></span><span class="n">${r[3]} <span class="mo">je Fall</span></span></div>`).join('');
+
+const K=[[2019,8.59],[2020,9.01],[2021,9.48],[2022,9.83],[2023,10.99],[2024,11.55],[2025,12.12],[2026,12.64]];
+const g4=()=>svg($('g4'),290,(w,o,hit)=>{const b=250,k=(b-26)/13.2,s=w/K.length,bw=Math.min(36,s*.66);
+ o.push(`<defs><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3" height="7" fill="#17191e"/></pattern></defs><line x1="0" x2="${w}" y1="${b}" y2="${b}" stroke="#17191e"/>`);
+ K.forEach(([j,v],i)=>{const x=i*s+(s-bw)/2,y=b-v*k,e=j===2026;o.push(col(x,y,bw,v*k,e?'url(#hp)':'#17191e'));
+  if(i===0||j>=2025)o.push(`<text class="v" x="${x+bw/2}" y="${y-8}" text-anchor="middle">${de(v,1)}</text>`);
+  o.push(`<text x="${x+bw/2}" y="${b+22}" text-anchor="middle">${"'"+String(j).slice(2)}</text>`);
+  hit(i*s,0,s,b,j+'\n'+de(v,2)+' Mrd. Euro'+(e?'\neigene Hochrechnung':''))});
+ o.push(`<text x="${w}" y="${b+40}" text-anchor="end">schraffiert: eigene Hochrechnung</text>`)});
+table('t4',['Jahr','Mrd. Euro'],K.map(r=>[r[0]+(r[0]===2026?' (Hochrechnung)':''),de(r[1],2)]));
+
+const H=[['Geschäftslage',24,14],['Erwartungen',16,-1],['Umsatz',-7,-19],['Auftragsbestand',-7,-23],['Beschäftigte',-4,1]];
+const sg=v=>v>0?'+'+v:v<0?'minus '+-v:'0',sn=v=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v);
+const g5=()=>svg($('g5'),282,(w,o,hit)=>{const L=w<460?112:136,R=20,X=v=>L+(v+38)/66*(w-L-R),rh=47;
+ for(const v of [-20,0,20])o.push(`<line x1="${X(v)}" x2="${X(v)}" y1="6" y2="244" stroke="${v?'#e3dfd9':'#17191e'}"/><text x="${X(v)}" y="266" text-anchor="middle">${sn(v)}</text>`);
+ H.forEach(([n,a,z],i)=>{const y=28+i*rh,l=z<a;o.push(`<text x="0" y="${y+5}" style="fill:#17191e;font-size:16px">${n}</text><line x1="${X(a)}" x2="${X(z)}" y1="${y}" y2="${y}" stroke="#d9cfc4" stroke-width="5"/><circle cx="${X(a)}" cy="${y}" r="7" fill="#a9a39b" stroke="#fff" stroke-width="2"/><circle cx="${X(z)}" cy="${y}" r="8" fill="#c9321c" stroke="#fff" stroke-width="2"/><text class="v" x="${X(z)+(l?-14:14)}" y="${y+5}" text-anchor="${l?'end':'start'}">${sn(z)}</text>`);
+  hit(L-4,y-rh/2,w-L,rh,n+'\n3. Quartal 2025: '+sg(a)+'\n3. Quartal 2026: '+sg(z))})});
+table('t5',['Merkmal','3. Quartal 2025','3. Quartal 2026'],[['Geschäftsklima (Punkte)','119','106'],...H.map(r=>[r[0],sn(r[1]),sn(r[2])])]);
+
+const draw=()=>{g1();g2();g4();g5()};draw();let W=innerWidth,tm;
+addEventListener('resize',()=>{if(innerWidth===W)return;W=innerWidth;clearTimeout(tm);tm=setTimeout(draw,120)});
+document.fonts&&document.fonts.ready.then(draw);
+
 const S=[
  ['EU-Parlament, offene Daten','https://data.europarl.europa.eu/api/v2','EU','Stand von Gesetzesverfahren, Abstimmungen','Schnittstelle'],
- ['EUR-Lex','https://eur-lex.europa.eu/','EU','Verordnungen, Richtlinien, Urteile','Schnittstelle'],
  ['TED','https://ted.europa.eu/','EU','Ausschreibungen und Verträge der Krankenkassen','Schnittstelle'],
  ['DIP','https://dip.bundestag.de/','Bund','Gesetze, Drucksachen und Anfragen aus Bundestag und Bundesrat','Schnittstelle'],
+ ['Gesetze im Internet','https://www.gesetze-im-internet.de/sgb_5/','Bund','Geltender Text des SGB V','Webseite'],
  ['Lobbyregister','https://www.lobbyregister.bundestag.de/','Bund','Stellungnahmen von Verbänden und Kassen','Schnittstelle'],
- ['Hilfsmittelverzeichnis','https://hilfsmittel.gkv-spitzenverband.de/','Bund','Produktgruppen und gelistete Hilfsmittel','Schnittstelle'],
+ ['GKV-Spitzenverband','https://www.gkv-spitzenverband.de/','Bund','Festbeträge, Mehrkostenbericht, Empfehlungen','Webseite'],
  ['Medienservice Sachsen','https://www.medienservice.sachsen.de/','Sachsen','Mitteilungen von Ministerien, Landesdirektion und Gerichten','Webseite mit Suche'],
  ['EDAS','https://edas.landtag.sachsen.de/','Sachsen','Drucksachen und Anfragen im Landtag','Webseite mit Suche'],
  ['REVOSax','https://www.revosax.sachsen.de/','Sachsen','Geltendes Landesrecht und Zuständigkeiten','Webseite mit Suche'],
+ ['ORTHEGROH, Vertragsnachrichten','https://vertrag.orthegroh.de/news','Branche','Preisstufen und Änderungen in Kassenverträgen','Webseite'],
  ['Fachpresse und Kammern','https://360-ot.de/','Branche','Orthopädie-Technik, Handwerksblatt, Pharmazeutische Zeitung, Handwerkskammern','Webseiten']];
 $('src').innerHTML=S.map(r=>`<tr><td><a href="${r[1]}">${esc(r[0])}</a></td><td>${r[2]}</td><td>${esc(r[3])}</td><td>${r[4]}</td></tr>`).join('');
 }
