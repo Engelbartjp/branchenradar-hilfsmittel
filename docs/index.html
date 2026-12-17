@@ -39,11 +39,11 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
 @media(max-width:1000px){#next li{grid-template-columns:minmax(0,1fr)}#next small{display:inline;margin-left:10px}}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div{padding-right:16px}.hero svg{max-height:330px}.hero svg g.lab{display:none}nav{gap:20px}}
 </style>
-<nav aria-label="Abschnitte"><b>Branchenradar Hilfsmittel</b><a href="#abschlag">Rechner</a><a href="#zahlen">Markt</a><a href="#verfahren">Verfahren</a><a href="#meldungen">Meldungen</a><a href="#vertraege">Verträge</a><a href="#fristen">Fristen</a><a href="#sachsen">Sachsen</a></nav>
+<nav aria-label="Abschnitte"><b>Branchenradar Hilfsmittel</b><a href="#ergebnis">Ergebnis 2027</a><a href="#entscheiden">Entscheidungen</a><a href="#zahlen">Markt</a><a href="#verfahren">Verfahren</a><a href="#meldungen">Meldungen</a><a href="#vertraege">Verträge</a><a href="#fristen">Fristen</a></nav>
 <header class="hero">
  <div>
   <h1>Was Brüssel, Berlin und Dresden für Sanitätshäuser ändern</h1>
-  <p>Was sich ändert, bis wann zu handeln ist und was es kostet oder bringt. Für Betriebe mit Laden und eigener Werkstatt in Sachsen.</p>
+  <p>Was Gesetze, Kassen und Markt mit Ergebnis, Verträgen und Unternehmenswert machen. Für Eigentümer und Geschäftsführung in Sachsen, mit Quellen.</p>
   <ul id="next" aria-label="Die nächsten Termine"></ul>
  </div>
  <figure aria-label="Zeichnung einer Oberschenkelprothese mit Schaft, Kniegelenk, Rohradapter und Prothesenfuß">
@@ -77,46 +77,86 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
 .band+.band,header+.band{border-top:1px solid var(--line)}
 .tag{display:inline-block;font:600 14px/1 Barlow,sans-serif;padding:5px 8px;border:1.5px solid var(--ink);border-radius:3px;margin-right:6px}
 .tag.gilt{background:var(--ink);color:#fff}.tag.beschlossen{background:#fff}.tag.geplant{border-style:dashed}
-.todo{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.todo li{border-top:6px solid var(--hot);padding-top:14px;font-size:16px}.todo h3{margin-bottom:8px}
-@media(max-width:1000px){.todo{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.todo{grid-template-columns:minmax(0,1fr);gap:22px}}
+.small{font-size:15px;color:var(--mute);margin-top:16px;max-width:80ch}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:34px 60px;margin-top:32px;align-items:start}
+.calc label{display:block;font-weight:500;font-size:16px;margin-bottom:16px}.calc label span{display:flex;justify-content:space-between;gap:12px;margin-bottom:2px}
+.calc output{flex:none;font:700 19px "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
+.calc input{width:100%;height:28px;accent-color:var(--hot);margin:0}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:var(--skin);padding:20px 24px;margin-top:10px;font-size:15px;line-height:1.35}
+.kpi b{display:block;font:700 clamp(26px,3vw,36px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}
+.cmp{margin-top:54px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px 60px;align-items:start}.cmp h3,.wav h3{font-size:26px}.cmp table{margin-top:0}.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.cmp p{margin-top:10px}
+@media(max-width:860px){.calc,.cmp{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.kpi{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="jetzt"><div class="in">
- <h2>Bis Silvester erledigen</h2>
- <ul class="todo">
-  <li><h3>Offene Rechnungen vollständig einreichen</h3>Mit Verordnung, Bestätigung und allen Nachweisen. Fehlt etwas, kann der Januar zählen.</li>
-  <li><h3>Preise für Einlagen und Kompression prüfen</h3>Wo der Vertrag nur auf den Festbetrag verweist, ab Januar 3,09 Prozent aufschlagen. Sonst geht Geld verloren.</li>
-  <li><h3>Zuzahlung umstellen</h3>Ab 1. Januar mindestens 7,50 und höchstens 15 Euro je Hilfsmittel. Kasse, Aushang und Schulung anpassen.</li>
-  <li><h3>Kunden der Pflegebox anrufen</h3>Ab 25 Jahren soll die Pflegekasse nicht mehr zahlen. Wer selbst zahlen will, braucht jetzt ein Angebot.</li>
- </ul>
+<section class="band" id="ergebnis"><div class="in">
+ <h2>Ohne Gegensteuern halbiert 2027 das Ergebnis</h2>
+ <p class="sub">Betriebsergebnis eines Beispielbetriebs, gleiche Menge wie 2026. Alle Annahmen lassen sich mit den Reglern ändern.</p>
+ <div class="calc">
+  <form onsubmit="return false">
+   <label><span>Umsatz 2026 <output id="o1"></output></span><input id="c1" type="range" min="2" max="60" step="1" value="12"></label>
+   <label><span>Anteil gesetzlicher Kassen <output id="o2"></output></span><input id="c2" type="range" min="40" max="95" step="1" value="75"></label>
+   <label><span>Ergebnismarge 2026 <output id="o3"></output></span><input id="c3" type="range" min="0" max="12" step="0.5" value="4"></label>
+   <label><span>Personalquote <output id="o4"></output></span><input id="c4" type="range" min="30" max="50" step="1" value="42"></label>
+   <label><span>Lohnkosten 2027 <output id="o5"></output></span><input id="c5" type="range" min="0" max="7" step="0.1" value="3.5"></label>
+   <label><span>Kassenumsatz mit voller Preisrunde <output id="o6"></output></span><input id="c6" type="range" min="0" max="100" step="5" value="100"></label>
+  </form>
+  <div><div class="plot" id="g0"></div>
+   <div class="kpi" aria-live="polite"><div><b id="k1"></b>Ergebnismarge 2027</div><div><b id="k2"></b>weniger Ergebnis</div><div><b id="k3"></b>Produktivität nötig, um die Marge zu halten</div></div></div>
+ </div>
+ <p class="small">Rechenmodell, keine Prognose für einen einzelnen Betrieb. Fest angenommen: Preisrunde 3,42 Prozent, Abschlag 3 Prozent, Material und Sachkosten plus 3,2 Prozent wie die <a href="https://www.diw.de/de/diw_01.c.1020394.de/">erwartete Inflation 2027</a>, übrige Umsätze ebenso, Abschreibungen 3,5 Prozent vom Umsatz. Das Lohnplus von 3,5 Prozent ist eine eigene Annahme. Die Eingaben verlassen das Gerät nicht.</p>
+
+ <div class="cmp">
+  <div><h3>Bei einem großen Anbieter wäre der Abschlag so hoch wie das ganze Betriebsergebnis</h3>
+   <p>STOLLE, auch in Leipzig und Halle aktiv, verdiente 2025 operativ 1,36 Millionen Euro. 3 Prozent auf angenommene 80 Prozent des Warenumsatzes sind 1,35 Millionen Euro. Die Geschäftsführung erwartet im Lagebericht erheblichen Ergebnisdruck, vor allem bei personalintensiven Leistungen.</p>
+   <p>Beim zweiten Haus fiel der Jahresüberschuss 2025 um 37,8 Prozent, also schon vor dem Abschlag.</p></div>
+  <div><table><thead><tr><th>Anteil am Umsatz</th><th>STOLLE 2025</th><th>Storch und Beller 2024</th></tr></thead><tbody>
+   <tr><td>Umsatz</td><td>62,5 Mio. Euro</td><td>26,4 Mio. Euro</td></tr><tr><td>Personal</td><td>40,1 %</td><td>41,9 %</td></tr><tr><td>Sonstige Aufwendungen</td><td>17,0 %</td><td>14,0 %</td></tr><tr><td>Betriebsergebnis</td><td><b>2,2 %</b></td><td><b>4,3 %</b></td></tr></tbody></table>
+   <p class="small">Quoten selbst gerechnet aus veröffentlichten Abschlüssen: <a href="https://www.lobbyregister.bundestag.de/media/1b/36/868725/STOLLE-Sanitaetshaus-GmbH-Co-KG-JAP-2025-Leseexemplar.pdf">Prüfbericht STOLLE, Lobbyregister</a>, <a href="https://handelsregister.ai/de/organizations/karlsruhe/grosshandel-mit-medizinischen-und-orthopaedischen-artikeln-dental-und-laborbedarf/storch-und-beller-co-gmbh-medizin-und-orthopadietechnik-be36588c71d10f37ae908e7e97bd5cd1">Storch und Beller, Registerauszug</a>. Nur bedingt vergleichbar, weil Umlagen und Erträge anders gebucht sind.</p></div>
+ </div>
 </div></section>
 
 <style>
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 60px;margin-top:30px;align-items:start}
-.calc label{display:block;font-weight:500;margin-bottom:22px}.calc label span{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
-.calc output{flex:none;font:700 21px "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
-.calc input{width:100%;height:30px;accent-color:var(--hot);margin:0}
-.res{background:var(--skin);padding:26px 28px}.res b{display:block;font:700 clamp(40px,5.4vw,64px)/1 "Barlow Semi Condensed",Barlow,sans-serif;margin:4px 0 6px}
-.res dl{margin:20px 0 0;display:grid;gap:0}.res dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #d9ae8e}.res dt{font-size:16px}.res dd{margin:0;font-weight:600;white-space:nowrap}
-.small{font-size:15px;color:var(--mute);margin-top:16px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:46px}.three>div{border-top:2px solid var(--ink);padding-top:14px}.three p,.three li{font-size:16px}.three ul{margin:10px 0 0;padding-left:1.1em}.three li{margin-bottom:6px}
+.gan{margin-top:26px;font-size:16px}.gan .y,.gan .l{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:0 24px;align-items:center}
+.gan .y>div,.gan .t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.gan .y span{font-weight:600;border-left:1px solid var(--line);padding:0 0 6px 8px}
+.gan .l{border-top:1px solid var(--line)}.gan .l>b{font-weight:600;padding:12px 0;line-height:1.3}.gan .t{align-self:stretch;position:relative;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20% 100%}
+.gan .t i{position:absolute;top:50%;transform:translateY(-50%);height:30px;font:500 15px/30px Barlow,sans-serif;padding:0 10px;border-radius:4px;white-space:nowrap;background:var(--ink);color:#fff;overflow:visible}.gan .t i.r{background:var(--hot)}.gan .t i.s{background:var(--skin);color:var(--ink)}
+@media(max-width:860px){.gan .y,.gan .l{grid-template-columns:minmax(0,1fr)}.gan .l>b{padding:10px 0 4px}.gan .t{min-height:40px}.gan .y span{font-size:14px;padding-left:4px}.gan .t i{font-size:14px;padding:0 8px}}
+#dec{margin-top:26px}#dec article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:12px 40px;padding:28px 0;border-top:1px solid var(--line)}
+#dec article:first-child{border-top:2px solid var(--ink)}#dec h3{font-size:25px}#dec h3 small{display:block;font:500 15px Barlow,sans-serif;color:var(--hot);margin-top:8px}#dec p{font-size:16px}#dec p+p{margin-top:8px}#dec aside{background:var(--skin);padding:16px 18px;font-size:16px;align-self:start}#dec aside b{display:block}#dec .q{font-size:15px;color:var(--mute)}
+@media(max-width:900px){#dec article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wav" id="wellen"><div class="in">
+ <h2>2029 wird nicht automatisch besser</h2>
+ <p class="sub">Der Abschlag läuft Ende 2028 aus. Die Preisgrenze gilt ein Jahr länger, und dann wirken neue Festbeträge.</p>
+ <div class="gan"><div class="y"><span style="border:0;padding:0"></span><div><span>2026</span><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div></div>
+  <div class="l"><b>Abschlag von 3 Prozent</b><div class="t"><i class="r" style="left:20%;width:40%">minus 3 Prozent</i></div></div>
+  <div class="l"><b>Preisgrenze, um einen Punkt gesenkt</b><div class="t"><i style="left:20%;width:60%">Veränderungsrate minus 1 Punkt</i></div></div>
+  <div class="l"><b>Festbeträge nach neuer Methode</b><div class="t"><i class="s" style="left:20%;width:40%">Umstellung</i><i class="r" style="left:60%;width:40%">spürbar</i></div></div>
+  <div class="l"><b>Ausschreibungen wieder erlaubt</b><div class="t"><i style="left:20%;width:80%">ab Verkündung, Bericht bis Ende 2029</i></div></div>
+  <div class="l"><b>Telematik ist Pflicht</b><div class="t"><i class="s" style="left:20%;width:15%;padding:0 6px">Aufbau</i><i style="left:35%;width:65%">ab 1. Oktober 2027</i></div></div>
+ </div>
+ <p class="small">„Spürbar“ ab 2029 beruht auf der <a href="https://www.bundestag.de/resource/blob/1187654/21-14-0092-2-GKV-SV-GKV-nicht-barriefrei.pdf">Erwartung des GKV-Spitzenverbands</a> vom Juni 2026: rund 500 Millionen Euro weniger Ausgaben. Preisgrenze nach <a href="https://www.lobbyregister.bundestag.de/media/1b/36/868725/STOLLE-Sanitaetshaus-GmbH-Co-KG-JAP-2025-Leseexemplar.pdf">Lagebericht STOLLE</a>, Seite 14 und 18. Weitere Quellen bei den Meldungen.</p>
+</div></section>
+
+<section class="band" id="entscheiden"><div class="in">
+ <h2>Fünf Entscheidungen für 2027</h2>
+ <p class="sub">Zu jeder Frage die Faktenlage und ein Prüfstein. Die Prüfsteine sind redaktionelle Vorschläge.</p>
+ <div id="dec">
+  <article><h3>Welche Kassenverträge lohnen sich nach dem Abschlag noch?<small>Im ersten Quartal klären</small></h3><div><p>Real bringt die Preisrunde höchstens 0,3 Prozent. Aus einem Stundensatz von 78 Euro werden 75,66 Euro. Der GWQ-Vertrag endet am 30. Juni 2027, damit öffnet sich ein Verhandlungsfenster.</p></div><aside><b>Prüfstein</b>Deckungsbeitrag je Werkstattstunde und Vertrag. Liegt der Satz nach Abschlag unter den Vollkosten: nachverhandeln, Menge begrenzen oder auslaufen lassen.</aside></article>
+  <article><h3>Zukaufen, abwarten oder selbst Partner suchen?<small>Zweites Halbjahr 2027 beobachten</small></h3><div><p>Finanzinvestoren bauen Gruppen: Ank-Kaiser kommt nach fünf Übernahmen auf 44 Standorte, Serafin übernahm OTB und rehability mit über 40 Standorten und kaufte danach weiter zu.</p><p>Kleine Häuser trifft vieles zugleich: Abschlag, Telematik, Löhne, Nachfolge. Das dürfte mehr Angebote bringen (Einschätzung).</p><p class="q"><a href="https://gesundheitsprofi.de/ank-kaiser-sanitaetshaus-uebernimmt-sanitaetshaus-blu/">GesundheitsProfi</a>, <a href="https://www.unternehmeredition.de/serafin-investiert-in-den-gesundheitsbereich/">Unternehmeredition</a></p></div><aside><b>Prüfstein</b>Kaufpreis am Ergebnis mit Abschlag messen. Die mögliche Erholung ab 2029 nur als Nachzahlung vereinbaren, nicht vorab bezahlen. Denn dann kommen die Festbeträge.</aside></article>
+  <article><h3>Bei Standardware Größe suchen oder zurückziehen?<small>Vor der ersten Ausschreibung</small></h3><div><p>Kassen dürfen wieder ausschreiben. Wer verliert, kann dem Vertrag nicht später beitreten. Maßanfertigung gilt in der Regel als ungeeignet für Ausschreibungen und ist damit der geschütztere Teil des Geschäfts.</p></div><aside><b>Prüfstein</b>Kosten je Lieferung, Abholung und Wiedereinsatz. Ohne Spitzenwert in der Region besser Bietergemeinschaft oder Nachunternehmer.</aside></article>
+  <article><h3>Wie viel Umsatz soll ohne Kassenpreis laufen?<small>Ziel für die Planung 2027</small></h3><div><p>Versicherte zahlten 2025 rund 1,13 Milliarden Euro Mehrkosten, 8,8 Prozent mehr als im Vorjahr. Zwei Drittel entfallen auf Hörhilfen. Bei Einlagen zahlt mehr als jeder Zweite zu, im Schnitt 43 Euro.</p><p>Dieser Teil unterliegt weder Abschlag noch Preisgrenze. Das geplante Hilfsmittelgesetz verlangt dafür aber eine unterschriebene Beratung.</p><p class="q"><a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/hilfsmittel/mehrkostenberichte/2026-07_8.Mehrkostenbericht-Hilfsmittel.pdf">8. Mehrkostenbericht</a></p></div><aside><b>Prüfstein</b>Anteil freier Erlöse je Filiale, zusammen mit Beschwerden und Retaxationen. Wächst nur der Erlös, steigt das Prüfrisiko.</aside></article>
+  <article><h3>Kapital in Standorte oder in Produktivität?<small>Mit dem Investitionsplan 2027</small></h3><div><p>Auf 100 freie Stellen kommen 16 Bewerber. Wachstum über Köpfe ist damit begrenzt. Ottobock meldet zudem, dass aufwendigere Erstattungsverfahren in Westeuropa Umsätze verzögern. Die eigene Patientenversorgung wuchs im dritten Quartal nur um 1,7 Prozent.</p><p class="q"><a href="https://www.presseportal.de/pm/32079/6388905">Ottobock, 12. November 2026</a></p></div><aside><b>Prüfstein</b>Zwei Kennzahlen: Versorgungen je Techniker und Tage von der Verordnung bis zum Zahlungseingang. Was keine davon verbessert, kann warten.</aside></article>
+ </div>
+ <p class="small"><b>Vom Team bis 31. Dezember bestätigen lassen:</b> Rechnungen aus 2026 vollständig eingereicht, Festbetragspreise um 3,09 Prozent angehoben, Zuzahlung auf 7,50 bis 15 Euro umgestellt, Angebot für Selbstzahler bei der Pflegebox fertig.</p>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:34px}.three>div{border-top:2px solid var(--ink);padding-top:14px}.three p,.three li{font-size:16px}.three ul{margin:10px 0 0;padding-left:1.1em}.three li{margin-bottom:6px}
 .bar3{display:flex;gap:2px;height:22px;margin:14px 0 4px}.bar3 i{display:block;background:var(--ink)}.bar3 i:last-child{border-radius:0 4px 4px 0}.bar3 .h{background:var(--hot)}
-@media(max-width:860px){.calc,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="abschlag"><div class="in">
- <h2>Was der Abschlag kostet</h2>
- <p class="sub">2027 und 2028 ziehen die gesetzlichen Kassen 3 Prozent vom Vertragspreis ab. Die Regler zeigen die Folge für den eigenen Betrieb.</p>
- <div class="calc">
-  <form onsubmit="return false">
-   <label><span>Umsatz mit gesetzlichen Kassen im Jahr <output id="o1"></output></span><input id="c1" type="range" min="0.5" max="20" step="0.1" value="6"></label>
-   <label><span>Davon Positionen mit Ausgleich von 3,09 Prozent <output id="o2"></output></span><input id="c2" type="range" min="0" max="50" step="1" value="0"></label>
-   <label><span>Rechnungen aus 2026, die erst im Januar ankommen <output id="o3"></output></span><input id="c3" type="range" min="0" max="2000" step="10" value="400"></label>
-  </form>
-  <div class="res" aria-live="polite">Abschlag pro Jahr<b id="r1"></b>
-   <dl><div><dt>Zwei Jahre zusammen</dt><dd id="r2"></dd></div><div><dt>Entspricht Werkstattstunden zu 78 Euro</dt><dd id="r3"></dd></div><div><dt>Verspätete Rechnungen aus 2026</dt><dd id="r4"></dd></div></dl>
-  </div>
- </div>
- <p class="small">Rechenbeispiel mit eigenen Annahmen, kein amtlicher Wert. 78 Euro ist der Stundensatz der IKK classic für Beinprothesen im Jahr 2026. Die eingegebenen Zahlen verlassen das Gerät nicht.</p>
+ <h2>Wo der Abschlag greift und wo nicht</h2>
  <div class="three">
   <div><h3>Hier wird gekürzt</h3><div class="bar3" aria-hidden="true"><i style="width:97%"></i><i class="h" style="width:3%"></i></div><p>Aus 100 Euro werden 97 Euro.</p><ul><li>Vertragspreise und Pauschalen</li><li>Wiederkehrende Einzellieferungen</li><li>Pflegehilfsmittel</li></ul></div>
   <div><h3>Hier vorher aufschlagen</h3><div class="bar3" aria-hidden="true"><i style="width:100%"></i></div><p>103,09 Euro abrechnen, 100 Euro bekommen.</p><ul><li>Einlagen und Kompression, wenn der Vertrag nur auf den Festbetrag verweist</li><li>Fremdkosten, die mit Originalrechnung weitergereicht werden</li><li>Rückholungen, die der Vertrag getrennt vergütet</li></ul></div>
@@ -147,33 +187,33 @@ nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:5
  <div class="figs">
   <figure class="w12"><figcaption><h3>Vom Preisplus 2027 bleiben 0,3 Prozent</h3><p>Veränderungsrate nach § 71 SGB V in Prozent. Sie ist der Maßstab für Preisrunden mit den Kassen, 2027 laut Vertragsnachrichten die Obergrenze.</p></figcaption>
    <div class="plot" id="g1"></div><div class="leg"><span><i style="background:#17191e"></i>Bleibt im Betrieb</span><span><i style="background:#f4d6bf"></i>Frisst der Abschlag 2027</span></div>
-   <p class="mean"><b>Für den Betrieb:</b> Der Mindestlohn steigt zugleich um 5,0 Prozent. Wer nahe daran zahlt, verliert 2027 Marge, selbst wenn der Vertrag voll erhöht wird.</p>
+   <p class="mean"><b>Einordnung:</b> Der Mindestlohn steigt zugleich um 5,0 Prozent. Die Schere zwischen Erlös und Lohn öffnet sich also auch dort, wo der Vertrag voll erhöht wird.</p>
    <details><summary>Zahlen und Quellen</summary><div id="t1"></div><p class="small">Veränderungsraten: <a href="https://www.gkv-spitzenverband.de/krankenversicherung/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/gl_veraenderungsrate.jsp">GKV-Spitzenverband</a>, <a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/Veraenderungsrate_2027.pdf">Bekanntmachung 2027</a>. Mindestlohn: <a href="https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010">Bundesregierung</a>. Rest 2027 selbst gerechnet: 1,0342 mal 0,97.</p></details></figure>
 
   <figure class="w7"><figcaption><h3>Sachsen schrumpft, die wichtigste Kundschaft wächst</h3><p>Einwohner nach Alter, 2024 = 100. Vorausberechnung bis 2045, mittlere Variante.</p></figcaption>
    <div class="plot" id="g2"></div>
-   <p class="mean"><b>Für den Betrieb:</b> Bei den 75- bis 84-Jährigen kommen bis 2040 rund 74.000 Menschen dazu. Ab 85 gibt es um 2035 eine Delle. Filialen und Homecare also nicht mit einer geraden Linie planen.</p>
+   <p class="mean"><b>Einordnung:</b> Bei den 75- bis 84-Jährigen kommen bis 2040 rund 74.000 Menschen dazu. Ab 85 gibt es um 2035 eine Delle. Filialen und Homecare also nicht mit einer geraden Linie planen.</p>
    <details><summary>Zahlen und Quellen</summary><div id="t2"></div><p class="small"><a href="https://bevoelkerungsmonitor.sachsen.de/download/RBV%20Sachsen/statistik-sachsen_rbv_freistaat_sachsen.pdf">Statistisches Landesamt Sachsen, 9. Regionalisierte Bevölkerungsvorausberechnung</a>, Variante 2. Index selbst gerechnet.</p></details></figure>
 
   <figure class="w5"><figcaption><h3>100 freie Stellen, 16 Bewerber</h3><p>Orthopädietechnik, Gesellen und Meister auf Arbeitsuche je 100 offene Stellen.</p></figcaption>
    <div class="dots" id="g3" role="img" aria-label="16 von 100 Punkten sind gefüllt"></div>
-   <p class="mean"><b>Für den Betrieb:</b> Ausbilden ist sicherer als suchen. Die Zahl der Auszubildenden fiel von 1.603 im Jahr 2019 auf 1.448 im Jahr 2023.</p>
+   <p class="mean"><b>Einordnung:</b> Ausbilden ist sicherer als suchen. Die Zahl der Auszubildenden fiel von 1.603 im Jahr 2019 auf 1.448 im Jahr 2023.</p>
    <p class="small"><a href="https://zdh.de/fileadmin/Oeffentlich/UDH/Themen/Gesundheitshandwerke/2025_Branchenreport_der_Gesundheitshandwerke.pdf">Branchenreport der Gesundheitshandwerke 2025</a>, Seiten 22 und 31. Angabe der Verbände, für die Stellenzahl nennt der Bericht keine Quelle.</p>
    <h3 style="margin-top:36px;font-size:23px">Mehr Ältere heißt nicht mehr Prothesen</h3><p class="mean" style="margin-top:8px">Hohe Amputationen wegen Diabetes gingen von 2015 bis 2022 zurück: bei Männern von 18,6 auf 17,5 und bei Frauen von 6,8 auf 5,2 je 100.000 Einwohner.</p><p class="small" style="margin-top:8px"><a href="https://edoc.rki.de/handle/176904/11641.2">Robert Koch-Institut</a></p></figure>
 
   <figure class="w12"><figcaption><h3>Prothesen: 0,15 Prozent der Fälle, 3,7 Prozent des Geldes</h3><p>Ausgaben der gesetzlichen Kassen 2025 in Millionen Euro, ausgewählte Produktgruppen.</p></figcaption>
    <div id="pg"></div>
-   <p class="mean"><b>Für den Betrieb:</b> Einlagen und Orthesen leben von der Menge, Prothesen vom einzelnen Fall. Eine abgelehnte Prothese wiegt im Schnitt so viel wie 73 Einlagenversorgungen.</p>
+   <p class="mean"><b>Einordnung:</b> Einlagen und Orthesen leben von der Menge, Prothesen vom einzelnen Fall. Eine abgelehnte Prothese wiegt im Schnitt so viel wie 73 Einlagenversorgungen.</p>
    <p class="small"><a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/hilfsmittel/mehrkostenberichte/2026-07_8.Mehrkostenbericht-Hilfsmittel.pdf">GKV-Spitzenverband, 8. Mehrkostenbericht</a>, Anhang I. Anteile selbst gerechnet, bezogen auf 31,9 Millionen Fälle und 12,12 Milliarden Euro.</p></figure>
 
   <figure class="w5"><figcaption><h3>Kassenausgaben steigen auf gut 12 Milliarden</h3><p>Ausgaben der gesetzlichen Kassen für Hilfsmittel in Milliarden Euro.</p></figcaption>
    <div class="plot" id="g4"></div>
-   <p class="mean"><b>Für den Betrieb:</b> Beide Seiten nutzen diese Zahl. Kassen zeigen auf plus 41 Prozent seit 2019. Anbieter können entgegnen: 2026 wuchsen Hilfsmittel bis September um 4,3 Prozent, alle Leistungen um 7,1 Prozent.</p>
+   <p class="mean"><b>Einordnung:</b> Beide Seiten nutzen diese Zahl. Kassen zeigen auf plus 41 Prozent seit 2019. Anbieter können entgegnen: 2026 wuchsen Hilfsmittel bis September um 4,3 Prozent, alle Leistungen um 7,1 Prozent.</p>
    <details><summary>Zahlen und Quellen</summary><div id="t4"></div><p class="small"><a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/hilfsmittel/mehrkostenberichte/2026-07_8.Mehrkostenbericht-Hilfsmittel.pdf">8. Mehrkostenbericht</a>, <a href="https://www.bundesgesundheitsministerium.de/ministerium/meldungen/finanzentwicklung-gkv-1-bis-3-quartal-2026">Bundesgesundheitsministerium</a>. Der Wert 2026 ist eine eigene Hochrechnung: 12,12 Milliarden mal 1,043.</p></details></figure>
 
   <figure class="w7"><figcaption><h3>Die Stimmung kippt: Geschäftsklima fällt von 119 auf 106</h3><p>Gesundheitshandwerke, Anteil positiver minus negativer Antworten in Prozentpunkten.</p></figcaption>
    <div class="plot" id="g5"></div><div class="leg"><span><i style="background:#a9a39b;border-radius:50%"></i>3. Quartal 2025</span><span><i style="background:#c9321c;border-radius:50%"></i>3. Quartal 2026</span></div>
-   <p class="mean"><b>Für den Betrieb:</b> Am stärksten gefallen sind Erwartungen und Auftragsbestand, die Beschäftigung hält sich. Der Vorsprung vor dem gesamten Handwerk mit 105 Punkten ist fast weg.</p>
+   <p class="mean"><b>Einordnung:</b> Am stärksten gefallen sind Erwartungen und Auftragsbestand, die Beschäftigung hält sich. Der Vorsprung vor dem gesamten Handwerk mit 105 Punkten ist fast weg.</p>
    <details><summary>Zahlen und Quellen</summary><div id="t5"></div><p class="small"><a href="https://www.zdh.de/fileadmin/Oeffentlich/Wirschaft_Energie_Umwelt/Themen/Konjunkturberichte/2026/2026-3/ZDH_Konjunkturbericht.pdf">Zentralverband des Deutschen Handwerks, Konjunkturbericht 3. Quartal 2026</a>. Befragt werden auch Augenoptiker, Hörakustiker, Schuh- und Zahntechniker. Über 100 Punkten überwiegt beim Geschäftsklima das Positive.</p></details></figure>
  </div>
 </div></section>
@@ -223,7 +263,7 @@ th,td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--lin
 @media(max-width:720px){.stack thead{display:none}.stack tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}}</style>
 <section class="band" id="vertraege"><div class="in">
  <h2>Kassenverträge: was sich an Preisen und Regeln ändert</h2>
- <table class="stack"><thead><tr><th>Kasse</th><th>Ab wann</th><th>Änderung</th><th>Für den Betrieb</th></tr></thead><tbody id="vt"></tbody></table>
+ <table class="stack"><thead><tr><th>Kasse</th><th>Ab wann</th><th>Änderung</th><th>Einordnung</th></tr></thead><tbody id="vt"></tbody></table>
  <p class="small" style="max-width:80ch">Nicht amtlich. Die Angaben stammen meist aus den öffentlichen Vertragsnachrichten der Leistungsgemeinschaft ORTHEGROH. Verbindlich ist die eigene Vertragsdatei. Nicht gefunden: Preise der AOK PLUS für Beinprothesen im Jahr 2027.</p>
 </div></section>
 
@@ -270,20 +310,20 @@ th,td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--lin
  <table class="stack"><thead><tr><th>Quelle</th><th>Ebene</th><th>Was sie liefert</th><th>Abruf</th></tr></thead><tbody id="src"></tbody></table>
 </div></section>
 <footer class="band"><div class="in">
- <p><b>Stand: 17. Dezember 2026.</b> Hinweise unter „Für den Betrieb“ und alle Rechenbeispiele sind redaktionelle Einschätzungen und keine Rechtsberatung. Verbindlich sind die verlinkten Originaltexte.</p>
+ <p><b>Stand: 17. Dezember 2026.</b> Hinweise unter „Einordnung“ und „Prüfstein“ und alle Rechenbeispiele sind redaktionelle Einschätzungen und keine Rechtsberatung. Verbindlich sind die verlinkten Originaltexte.</p>
  <p>Nicht enthalten sind kostenpflichtige Fachdienste und interne Rundschreiben der Verbände.</p>
 </div></footer>
 
 <!-- MELDUNGEN: eine Zeile je Meldung, wichtigste zuerst. d = Datum, e = Ebene, s = Gilt, Beschlossen oder Geplant, a = Bereiche, t = Titel, x = Text, f = Gefordert (optional), b = Für den Betrieb, r = Rechenbeispiel (optional), q = Quellen -->
 <script type="application/json" id="news">[
-{"d":"2026-11-20","e":"Bund","s":"Beschlossen","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Ab Januar 3 Prozent weniger je Hilfsmittel und höhere Zuzahlung","x":"Das Beitragssatzstabilisierungsgesetz kürzt die Preise der gesetzlichen Kassen 2027 und 2028 um 3 Prozent. Die Zuzahlung steigt von 5 bis 10 auf 7,50 bis 15 Euro. Die Notfallreform verschiebt zusätzlich den Stichtag: Künftig zählt, wann die Rechnung bei der Kasse eingeht. Sie ist beschlossen, aber noch nicht verkündet.","b":"Dezember nutzen und alles aus 2026 vollständig abrechnen. Kassensoftware auf Abschlag, Ausgleich und Zuzahlung testen.","r":"400.000 Euro verspätete Rechnungen kosten 12.000 Euro.","q":[["Bundesgesetzblatt 2026 I Nr. 228","https://www.recht.bund.de/bgbl/1/2026/228/VO.html"],["§ 127 SGB V","https://www.gesetze-im-internet.de/sgb_5/__127.html"],["AOK zu den Ausnahmen","https://www.aok.de/gp/hilfsmittel/3-prozent-abschlag-was-hilfsmittelanbieter-ab-2027-beachten-muessen"],["Stand der Notfallreform","https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
-{"d":"2026-11-09","e":"Kassen","s":"Beschlossen","a":["Laden","Werkstatt"],"t":"Neue Regeln für Festbeträge sind bis 1. Januar fällig","x":"Der GKV-Spitzenverband muss bis zum 1. Januar 2027 eine Verfahrensordnung beschließen. Danach muss das Gesundheitsministerium zustimmen. Der Festbetrag soll höchstens am oberen Rand des unteren Preisdrittels liegen. Fehlen Daten der Betriebe, darf der Verband schätzen. Er rechnete im Juni ab 2029 mit rund 500 Millionen Euro weniger Ausgaben.","f":"Der Bundesinnungsverband für Orthopädie-Technik verlangt, dass Handwerksarbeit und Betriebsdaten besser berücksichtigt werden.","b":"Eigene Arbeitszeiten, Stundensätze und Gemeinkosten je Produktgruppe dokumentieren. Wer keine Zahlen liefert, wird geschätzt.","q":[["§ 36 SGB V","https://www.gesetze-im-internet.de/sgb_5/__36.html"],["Stellungnahme GKV-Spitzenverband","https://www.bundestag.de/resource/blob/1187654/21-14-0092-2-GKV-SV-GKV-nicht-barriefrei.pdf"],["Handwerksblatt zur Kritik","https://www.handwerksblatt.de/handwerkspolitik/orthopaedietechniker-kritisieren-geplante-festbetragskalkulation-des-gkv-spitzenverbands"]]},
-{"d":"2026-12-16","e":"Bund","s":"Beschlossen","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Mindestlohn steigt um 5 Prozent, Vertragspreise um höchstens 3,42","x":"Ab 1. Januar gelten 14,60 statt 13,90 Euro. Für Preisrunden 2027 nennen Vertragsnachrichten eine Obergrenze von 3,42 Prozent. Bei der IKK Brandenburg und Berlin wurde eine schon vereinbarte Stufe von 4 Prozent darauf gekürzt.","b":"Lohntabelle und Kalkulation neu rechnen, auch die Stufen knapp über dem Mindestlohn. Vereinbarte Preisstufen für 2027 einzeln prüfen.","r":"Aus 100 Euro Vertragspreis werden 103,42 und nach dem Abschlag 100,32 Euro.","q":[["Bundesregierung zum Mindestlohn","https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010"],["Veränderungsrate 2027","https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/Veraenderungsrate_2027.pdf"],["ORTHEGROH, Dezember","https://vertrag.orthegroh.de/news/monat/2026/12"]]},
-{"d":"2026-12-11","e":"Bund","s":"Geplant","a":["Homecare","Laden"],"t":"Pflegebox soll ab 25 Jahren keine Kassenleistung mehr sein","x":"Der Bundestag hat das Pflegeneuordnungsgesetz mit 305 zu 269 Stimmen beschlossen. Zum Verbrauch bestimmte Pflegehilfsmittel, bisher bis 42 Euro im Monat, zahlt die Pflegekasse dann nur noch bis zum 25. Geburtstag. Der Bundesrat berät am 18. Dezember. Er kann den Vermittlungsausschuss anrufen. Start soll der 1. Januar 2027 sein.","b":"Bestandskunden anrufen und einen Preis für Selbstzahler festlegen. Lieferungen im Dezember sauber abrechnen.","r":"100 Boxen zu 42 Euro sind 50.400 Euro Umsatz im Jahr.","q":[["Bundestag","https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-pflegeneuordnung-1243524"],["Drs. 21/9687","https://dserver.bundestag.de/btd/21/096/2109687.pdf"],["Stand im DIP","https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168"]]},
-{"d":"2026-11-20","e":"Bund","s":"Beschlossen","a":["Laden","Reha","Homecare"],"t":"Kassen dürfen Hilfsmittel wieder ausschreiben","x":"Das steht in der Notfallreform. Individuell angefertigte Hilfsmittel gelten in der Regel als ungeeignet. Die Kasse muss begründen, warum eine Ausschreibung passt, auch mit Blick auf kleine Betriebe und kurze Wege. Der Preis darf nicht allein entscheiden. Wer nicht gewinnt, kann dem Vertrag später nicht beitreten.","b":"Standardware trifft es eher als die Werkstatt. Früh klären, ob eine Bietergemeinschaft mit Nachbarbetrieben möglich ist.","q":[["Drs. 21/8629","https://dserver.bundestag.de/btd/21/086/2108629.pdf"],["Stand im DIP","https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
-{"d":"2026-11-30","e":"Bund","s":"Beschlossen","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Anschluss an die Telematikinfrastruktur wird am 1. Oktober 2027 Pflicht","x":"Das gilt für alle Hilfsmittelbetriebe. Die elektronische Verordnung für Hilfsmittel ist nach geltendem Recht ab 1. Juli 2027 vorgesehen. Ein Gesetzentwurf im Bundestag würde sie auf Juli 2030 verschieben, die Frist für den Anschluss aber nicht.","b":"Softwarehaus nach Termin, Preis je Filiale und Institutionskarte fragen. Nicht auf die Verschiebung der Verordnung warten.","q":[["§ 360 SGB V","https://www.gesetze-im-internet.de/sgb_5/__360.html"],["Gesetzentwurf, Drs. 21/8279","https://dserver.bundestag.de/btd/21/082/2108279.pdf"],["ORTHEGROH, November","https://vertrag.orthegroh.de/news/monat/2026/11"]]},
-{"d":"2026-12-02","e":"Bund","s":"Geplant","a":["Laden","Werkstatt","Reha","Homecare"],"t":"Hilfsmittelgesetz HiB: weniger Begehungen, aber mehr Kontrolle","x":"Entlastung: Ein bundesweiter Rahmenvertrag soll Formulare, Genehmigungsgrenzen und den Umgang mit Formfehlern regeln. Betriebsbegehungen während der Präqualifizierung soll es nur noch aus besonderem Anlass geben. Belastung: Die Beratung soll schriftlich dokumentiert und unterschrieben werden. Jedes Jahr wird ein Bereich festgelegt, den alle Kassen prüfen müssen. Laut AOK zählt auch die Beitragssatzstabilität bei Verhandlungen.","f":"Die Ersatzkassen begrüßten im November den Rahmenvertrag, lehnten aber neue Qualitätsberichte und die Pflicht zur Heilung von Formfehlern ab.","b":"Noch nichts umstellen. Aber zwei bis drei Beispiele für unnötige Absetzungen sammeln und der Innung vor dem 29. Januar geben.","q":[["Kabinettsentwurf","https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/H/HiB_Kabinett.pdf"],["AOK, Gesetzeschronik","https://www.aok.de/pp/gesetz/hib/"],["Verband der Ersatzkassen","https://www.vdek.com/politik/stellungnahmen/wahlperiode_21/hib-hilfsmittelversorgung-buerokratierueckbau-refe.html"]]},
-{"d":"2026-12-16","e":"EU","s":"Geplant","a":["Werkstatt"],"t":"EU-Parlament stimmt für einfachere Regeln bei Medizinprodukten","x":"492 Abgeordnete stimmten für die Reform der Medizinprodukteverordnung (MDR). Für Prothesen und Orthesen nach Maß geht es um zwei Punkte: Die Kommission will den regelmäßigen Sicherheitsbericht streichen. Und es wird gestritten, was noch als Sonderanfertigung gilt, wenn ein Teil gedruckt oder aus einem Standardverfahren entsteht.","f":"Die Niederlande wollen die Definition enger fassen. Das steht in einem Arbeitspapier des Rates.","b":"Dokumentation unverändert weiterführen. Wer druckt oder digital fertigt, sollte die Definition im Auge behalten.","q":[["Pharmazeutische Zeitung","https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/"],["Verfahrensakte 2025/0404","https://oeil.secure.europarl.europa.eu/oeil/de/procedure-file?reference=2025/0404(COD)"],["Ratsdokument WK 8221/2026",""]]}
+{"d": "2026-11-20", "e": "Bund", "s": "Beschlossen", "a": ["Laden", "Werkstatt", "Reha", "Homecare"], "t": "Ab Januar 3 Prozent weniger je Hilfsmittel und höhere Zuzahlung", "x": "Das Beitragssatzstabilisierungsgesetz kürzt die Preise der gesetzlichen Kassen 2027 und 2028 um 3 Prozent. Die Zuzahlung steigt von 5 bis 10 auf 7,50 bis 15 Euro. Die Notfallreform verschiebt zusätzlich den Stichtag: Künftig zählt, wann die Rechnung bei der Kasse eingeht. Sie ist beschlossen, aber noch nicht verkündet.", "b": "Trifft das Ergebnis direkt, weil keine Kosten wegfallen. Liquidität im Januar einplanen: Verspätete Rechnungen aus 2026 werden ebenfalls gekürzt, sobald die Notfallreform verkündet ist.", "r": "400.000 Euro verspätete Rechnungen kosten 12.000 Euro.", "q": [["Bundesgesetzblatt 2026 I Nr. 228", "https://www.recht.bund.de/bgbl/1/2026/228/VO.html"], ["§ 127 SGB V", "https://www.gesetze-im-internet.de/sgb_5/__127.html"], ["AOK zu den Ausnahmen", "https://www.aok.de/gp/hilfsmittel/3-prozent-abschlag-was-hilfsmittelanbieter-ab-2027-beachten-muessen"], ["Stand der Notfallreform", "https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
+{"d": "2026-11-09", "e": "Kassen", "s": "Beschlossen", "a": ["Laden", "Werkstatt"], "t": "Neue Regeln für Festbeträge sind bis 1. Januar fällig", "x": "Der GKV-Spitzenverband muss bis zum 1. Januar 2027 eine Verfahrensordnung beschließen. Danach muss das Gesundheitsministerium zustimmen. Der Festbetrag soll höchstens am oberen Rand des unteren Preisdrittels liegen. Fehlen Daten der Betriebe, darf der Verband schätzen. Er rechnete im Juni ab 2029 mit rund 500 Millionen Euro weniger Ausgaben.", "f": "Der Bundesinnungsverband für Orthopädie-Technik verlangt, dass Handwerksarbeit und Betriebsdaten besser berücksichtigt werden.", "b": "Das größte Preisrisiko ab 2029. Eigene Zeit- und Kostendaten sind Verhandlungsmasse: Wer keine liefert, wird geschätzt. Über den Bundesinnungsverband einbringen, nicht allein.", "q": [["§ 36 SGB V", "https://www.gesetze-im-internet.de/sgb_5/__36.html"], ["Stellungnahme GKV-Spitzenverband", "https://www.bundestag.de/resource/blob/1187654/21-14-0092-2-GKV-SV-GKV-nicht-barriefrei.pdf"], ["Handwerksblatt zur Kritik", "https://www.handwerksblatt.de/handwerkspolitik/orthopaedietechniker-kritisieren-geplante-festbetragskalkulation-des-gkv-spitzenverbands"]]},
+{"d": "2026-12-16", "e": "Bund", "s": "Beschlossen", "a": ["Laden", "Werkstatt", "Reha", "Homecare"], "t": "Mindestlohn steigt um 5 Prozent, Vertragspreise um höchstens 3,42", "x": "Ab 1. Januar gelten 14,60 statt 13,90 Euro. Für Preisrunden 2027 nennen Vertragsnachrichten eine Obergrenze von 3,42 Prozent. Bei der IKK Brandenburg und Berlin wurde eine schon vereinbarte Stufe von 4 Prozent darauf gekürzt.", "b": "Preiserhöhung fällt als Ausgleich aus. Bleiben Produktivität, Sortiment und freie Erlöse. Vereinbarte Preisstufen für 2027 einzeln prüfen, ob sie gekappt werden.", "r": "Aus 100 Euro Vertragspreis werden 103,42 und nach dem Abschlag 100,32 Euro.", "q": [["Bundesregierung zum Mindestlohn", "https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010"], ["Veränderungsrate 2027", "https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/krankenhaeuser/budgetverhandlungen/gl_veraenderungsrate/Veraenderungsrate_2027.pdf"], ["ORTHEGROH, Dezember", "https://vertrag.orthegroh.de/news/monat/2026/12"]]},
+{"d": "2026-12-11", "e": "Bund", "s": "Geplant", "a": ["Homecare", "Laden"], "t": "Pflegebox soll ab 25 Jahren keine Kassenleistung mehr sein", "x": "Der Bundestag hat das Pflegeneuordnungsgesetz mit 305 zu 269 Stimmen beschlossen. Zum Verbrauch bestimmte Pflegehilfsmittel, bisher bis 42 Euro im Monat, zahlt die Pflegekasse dann nur noch bis zum 25. Geburtstag. Der Bundesrat berät am 18. Dezember. Er kann den Vermittlungsausschuss anrufen. Start soll der 1. Januar 2027 sein.", "b": "Wiederkehrender Umsatz mit geringer Beratung fällt weg. Entscheiden, ob sich ein Angebot für Selbstzahler trägt oder ob das Feld dem Versandhandel bleibt.", "r": "100 Boxen zu 42 Euro sind 50.400 Euro Umsatz im Jahr.", "q": [["Bundestag", "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-pflegeneuordnung-1243524"], ["Drs. 21/9687", "https://dserver.bundestag.de/btd/21/096/2109687.pdf"], ["Stand im DIP", "https://dip.bundestag.de/vorgang/pflegeneuordnungsgesetz/340168"]]},
+{"d": "2026-11-20", "e": "Bund", "s": "Beschlossen", "a": ["Laden", "Reha", "Homecare"], "t": "Kassen dürfen Hilfsmittel wieder ausschreiben", "x": "Das steht in der Notfallreform. Individuell angefertigte Hilfsmittel gelten in der Regel als ungeeignet. Die Kasse muss begründen, warum eine Ausschreibung passt, auch mit Blick auf kleine Betriebe und kurze Wege. Der Preis darf nicht allein entscheiden. Wer nicht gewinnt, kann dem Vertrag später nicht beitreten.", "b": "Standardware wird zum Größengeschäft. Maßanfertigung ist besser geschützt und gewinnt relativ an Wert, auch beim Preis für eine Übernahme.", "q": [["Drs. 21/8629", "https://dserver.bundestag.de/btd/21/086/2108629.pdf"], ["Stand im DIP", "https://dip.bundestag.de/vorgang/gesetz-zur-reform-der-notfallversorgung/334560"]]},
+{"d": "2026-11-30", "e": "Bund", "s": "Beschlossen", "a": ["Laden", "Werkstatt", "Reha", "Homecare"], "t": "Anschluss an die Telematikinfrastruktur wird am 1. Oktober 2027 Pflicht", "x": "Das gilt für alle Hilfsmittelbetriebe. Die elektronische Verordnung für Hilfsmittel ist nach geltendem Recht ab 1. Juli 2027 vorgesehen. Ein Gesetzentwurf im Bundestag würde sie auf Juli 2030 verschieben, die Frist für den Anschluss aber nicht.", "b": "Für eine Gruppe ein Projekt, für kleine Häuser eine Hürde. Das kann den Verkaufsdruck erhöhen. Angebot je Filiale vergleichen und nicht auf die spätere Verordnung warten.", "q": [["§ 360 SGB V", "https://www.gesetze-im-internet.de/sgb_5/__360.html"], ["Gesetzentwurf, Drs. 21/8279", "https://dserver.bundestag.de/btd/21/082/2108279.pdf"], ["ORTHEGROH, November", "https://vertrag.orthegroh.de/news/monat/2026/11"]]},
+{"d": "2026-12-02", "e": "Bund", "s": "Geplant", "a": ["Laden", "Werkstatt", "Reha", "Homecare"], "t": "Hilfsmittelgesetz HiB: weniger Begehungen, aber mehr Kontrolle", "x": "Entlastung: Ein bundesweiter Rahmenvertrag soll Formulare, Genehmigungsgrenzen und den Umgang mit Formfehlern regeln. Betriebsbegehungen während der Präqualifizierung soll es nur noch aus besonderem Anlass geben. Belastung: Die Beratung soll schriftlich dokumentiert und unterschrieben werden. Jedes Jahr wird ein Bereich festgelegt, den alle Kassen prüfen müssen. Laut AOK zählt auch die Beitragssatzstabilität bei Verhandlungen.", "f": "Die Ersatzkassen begrüßten im November den Rahmenvertrag, lehnten aber neue Qualitätsberichte und die Pflicht zur Heilung von Formfehlern ab.", "b": "Weniger Aufwand in der Verwaltung, mehr Nachweis in der Beratung. Die Beitragssatzstabilität stärkt die Kassen am Verhandlungstisch. Konkrete Beispiele vor dem 29. Januar über die Innung einbringen.", "q": [["Kabinettsentwurf", "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/H/HiB_Kabinett.pdf"], ["AOK, Gesetzeschronik", "https://www.aok.de/pp/gesetz/hib/"], ["Verband der Ersatzkassen", "https://www.vdek.com/politik/stellungnahmen/wahlperiode_21/hib-hilfsmittelversorgung-buerokratierueckbau-refe.html"]]},
+{"d": "2026-12-16", "e": "EU", "s": "Geplant", "a": ["Werkstatt"], "t": "EU-Parlament stimmt für einfachere Regeln bei Medizinprodukten", "x": "492 Abgeordnete stimmten für die Reform der Medizinprodukteverordnung (MDR). Für Prothesen und Orthesen nach Maß geht es um zwei Punkte: Die Kommission will den regelmäßigen Sicherheitsbericht streichen. Und es wird gestritten, was noch als Sonderanfertigung gilt, wenn ein Teil gedruckt oder aus einem Standardverfahren entsteht.", "f": "Die Niederlande wollen die Definition enger fassen. Das steht in einem Arbeitspapier des Rates.", "b": "Die Definition entscheidet über das Geschäftsmodell der digitalen Werkstatt: Fällt ein gedrucktes Teil aus der Sonderanfertigung, steigen die Anforderungen. Vor größeren Investitionen in Druck das Ergebnis abwarten oder absichern.", "q": [["Pharmazeutische Zeitung", "https://www.pharmazeutische-zeitung.de/eu-parlament-stimmt-mit-grosser-mehrheit-fuer-mdr-reform-172781/"], ["Verfahrensakte 2025/0404", "https://oeil.secure.europarl.europa.eu/oeil/de/procedure-file?reference=2025/0404(COD)"], ["Ratsdokument WK 8221/2026", ""]]}
 ]</script>
 
 <script>
@@ -328,7 +368,7 @@ $('proc').innerHTML=P.map(p=>`<article><div><h3><span>${p[0]}</span>${esc(p[1])}
 
 /* MELDUNGEN */
 const N=JSON.parse($('news').textContent);
-$('list').innerHTML=N.map(n=>`<article data-a="${n.a.join(' ')}"><div class="m"><b>${n.a.length===4?'Alle Bereiche':n.a.join(', ')}</b><span class="tag ${n.s.toLowerCase()}">${n.s}</span><span>${n.e}, ${long(n.d)}</span></div><div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>${n.f?`<p><b>Gefordert:</b> ${esc(n.f)}</p>`:''}<p class="q">Quelle: ${n.q.map(q=>q[1]?`<a href="${esc(q[1])}">${esc(q[0])}</a>`:esc(q[0])).join(', ')}</p></div><aside><p><b>Für den Betrieb</b>${esc(n.b)}</p>${n.r?`<p><b>Rechenbeispiel</b>${esc(n.r)}</p>`:''}</aside></article>`).join('');
+$('list').innerHTML=N.map(n=>`<article data-a="${n.a.join(' ')}"><div class="m"><b>${n.a.length===4?'Alle Bereiche':n.a.join(', ')}</b><span class="tag ${n.s.toLowerCase()}">${n.s}</span><span>${n.e}, ${long(n.d)}</span></div><div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>${n.f?`<p><b>Gefordert:</b> ${esc(n.f)}</p>`:''}<p class="q">Quelle: ${n.q.map(q=>q[1]?`<a href="${esc(q[1])}">${esc(q[0])}</a>`:esc(q[0])).join(', ')}</p></div><aside><p><b>Einordnung</b>${esc(n.b)}</p>${n.r?`<p><b>Rechenbeispiel</b>${esc(n.r)}</p>`:''}</aside></article>`).join('');
 let f='';
 const run=()=>{const s=$('suche').value.trim().toLowerCase();let c=0;for(const a of $('list').children){const ok=(!f||a.dataset.a.includes(f))&&(!s||a.textContent.toLowerCase().includes(s));a.hidden=!ok;c+=ok}
  $('cnt').textContent=c===0?'Keine Meldung gefunden. Anderes Stichwort oder „Alle“ wählen.':c===1?'1 Meldung':c+' Meldungen'};
@@ -345,13 +385,6 @@ const V=[
  ['Kassen der GWQ','endet 30. Juni 2027','Vertrag für Bandagen, Orthesen, Beinprothesen und Brustprothesen läuft aus.','Nachfolge früh beim Bundesinnungsverband erfragen.','https://www.presseportal.de/pm/108324/6208720']];
 $('vt').innerHTML=V.map(r=>`<tr><td><a href="${r[4]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
 
-/* RECHNER */
-const eur=n=>de(Math.round(n))+' Euro';
-const calc=()=>{const u=+$('c1').value*1e6,a=+$('c2').value/100,z=+$('c3').value*1e3,k=u*(1-a)*.03;
- $('o1').textContent=de(+$('c1').value,1)+' Mio. Euro';$('o2').textContent=de(+$('c2').value)+' Prozent';$('o3').textContent=eur(z);
- $('r1').textContent=eur(k);$('r2').textContent=eur(k*2);$('r3').textContent=de(Math.round(k/78))+' Stunden';$('r4').textContent=eur(z*.03)};
-for(const i of ['c1','c2','c3'])$(i).addEventListener('input',calc);calc();
-
 /* BILDER */
 const tip=$('tip');
 const bind=(el,t)=>{const show=(x,y)=>{tip.textContent=t;tip.style.opacity=1;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+14))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'};
@@ -361,6 +394,26 @@ const svg=(box,h,fn)=>{const w=box.clientWidth,o=[],hits=[];fn(w,o,(x,y,ww,hh,t)
  box.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${o.join('')}</svg>`;box.querySelectorAll('.hit').forEach((e,i)=>bind(e,hits[i]))};
 const col=(x,y,w,h,c)=>h<=0?'':`<path d="M${x} ${y+h}V${y+Math.min(4,h)}Q${x} ${y} ${x+Math.min(4,w/2)} ${y}H${x+w-4}Q${x+w} ${y} ${x+w} ${y+Math.min(4,h)}V${y+h}Z" fill="${c}"/>`;
 const table=(id,head,rows)=>$(id).innerHTML=`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+const eur=n=>de(Math.round(n))+' Euro';
+/* ERGEBNISRECHNUNG 2027: Annahmen stehen im Text unter dem Regler */
+const mio=(n,k=2)=>de(n,k).replace('-','\u2212'),sgn=n=>(n>0.0049?'+':n<-0.0049?'\u2212':'')+de(Math.abs(n),2);
+const model=()=>{const [U,g,e,p,l,q]=['c1','c2','c3','c4','c5','c6'].map((i,n)=>+$(i).value/(n?100:1)),i=.032,ab=.035,ms=Math.max(0,1-p-ab-e),G=U*g,a=G*.0342*q,b=-(G+a)*.03,o=U*(1-g)*i,c=-U*p*l,s=-U*ms*i,E=U*e,N=E+a+b+o+c+s,R=U+a+b+o;
+ return{U,g,e,p,l,q,E,N,R,st:[['Ergebnis 2026',E,0],['Preisrunde',a],['Abschlag',b],['Übrige Umsätze',o],['Löhne',c],['Material, Sachkosten',s],['Ergebnis 2027',N,0]],need:p*(1+l)>0?Math.max(0,(e*R-N)/(U*p*(1+l))*100):0}};
+const g0=()=>{const m=model();
+ $('o1').textContent=de(m.U)+' Mio. Euro';$('o2').textContent=de(m.g*100)+' Prozent';$('o3').textContent=de(m.e*100,1)+' Prozent';$('o4').textContent=de(m.p*100)+' Prozent';$('o5').textContent='plus '+de(m.l*100,1)+' Prozent';$('o6').textContent=de(m.q*100)+' Prozent';
+ $('k1').textContent=mio(m.N/m.R*100,1)+' %';const d=m.E-m.N;$('k2').textContent=d>=0?eur(Math.round(d*100)*1e4):'kein Minus';$('k3').textContent='+'+de(m.need,1)+' %';
+ svg($('g0'),350,(w,o,hit)=>{const nar=w<520;let run=0;const L=m.st.map(r=>{if(r.length===3){run=r[1];return[0,r[1]]}const f=run;run+=r[1];return[f,run]});
+  const mx=Math.max(...L.flat(),0),mn=Math.min(...L.flat(),0),T=30,Bo=258,Y=v=>T+(mx-v)/(mx-mn||1)*(Bo-T),s=w/7,bw=Math.min(62,s*.66);
+  o.push(`<line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#17191e"/>`);
+  m.st.forEach((r,i)=>{const [f,t]=L[i],x=i*s+(s-bw)/2,y=Y(Math.max(f,t)),h=Math.max(1.5,Math.abs(Y(f)-Y(t))),tot=r.length===3,c=tot?'#17191e':r[1]<0?'#c9321c':'#a9a39b';
+   o.push(`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${c}"/>`);if(i<6)o.push(`<line x1="${x+bw}" x2="${x+s}" y1="${Y(t)}" y2="${Y(t)}" stroke="#a9a39b"/>`);
+   const below=r[1]<0;o.push(`<text class="v" x="${x+bw/2}" y="${below?y+h+18:y-8}" text-anchor="middle" style="font-size:${nar?13:16}px">${tot?mio(r[1]):sgn(r[1])}</text>`);
+   const ws=r[0].split(' ');if(nar){if(tot)o.push(`<text x="${i?w:0}" y="318" text-anchor="${i?'end':'start'}">${r[0]}</text>`);else o.push(`<text x="${x+bw/2}" y="300" text-anchor="middle">${'ABCDE'[i-1]}</text>`)}
+   else ws.forEach((q,k)=>o.push(`<text x="${x+bw/2}" y="${304+k*17}" text-anchor="middle">${q}</text>`));
+   hit(i*s,0,s,290,r[0]+'\n'+(tot?mio(r[1]):sgn(r[1]))+' Mio. Euro')});
+  if(nar)o.push(`<text x="0" y="340">A Preise, B Abschlag, C Übrige, D Löhne, E Material</text>`)})};
+for(const i of ['c1','c2','c3','c4','c5','c6'])$(i).addEventListener('input',g0);
 
 const G=[[2021,2.53],[2022,2.29],[2023,3.45],[2024,4.22],[2025,4.41],[2026,5.17],[2027,3.42]],REST=.32;
 const g1=()=>svg($('g1'),330,(w,o,hit)=>{const b=290,t=26,k=(b-t)/5.6,s=w/G.length,bw=Math.min(56,s*.62);
@@ -406,7 +459,7 @@ const g5=()=>svg($('g5'),282,(w,o,hit)=>{const L=w<460?112:136,R=20,X=v=>L+(v+38
   hit(L-4,y-rh/2,w-L,rh,n+'\n3. Quartal 2025: '+sg(a)+'\n3. Quartal 2026: '+sg(z))})});
 table('t5',['Merkmal','3. Quartal 2025','3. Quartal 2026'],[['Geschäftsklima (Punkte)','119','106'],...H.map(r=>[r[0],sn(r[1]),sn(r[2])])]);
 
-const draw=()=>{g1();g2();g4();g5()};draw();let W=innerWidth,tm;
+const draw=()=>{g0();g1();g2();g4();g5()};draw();let W=innerWidth,tm;
 addEventListener('resize',()=>{if(innerWidth===W)return;W=innerWidth;clearTimeout(tm);tm=setTimeout(draw,120)});
 document.fonts&&document.fonts.ready.then(draw);
 
